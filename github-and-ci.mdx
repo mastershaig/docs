@@ -1,0 +1,66 @@
+---
+title: "GitHub, GitLab and Vercel"
+description: "Run Playbooks from CI, test pull requests with PR Tester, and test Vercel preview deployments"
+---
+
+Connect your code host to run Testavi tests as part of your development workflow. Open your profile menu, choose **Integrations**, and look under **Developer Tools**.
+
+## GitHub
+
+### Connect
+
+Click **GitHub** and install the Testavi GitHub App on your account or organization, choosing the repositories Testavi can access.
+
+<Note>
+  The GitHub integration is set up on request. If connecting does not work for your account, contact Testavi and we will set it up with you.
+</Note>
+
+### Run Playbooks from GitHub Actions
+
+In the GitHub settings:
+
+1. Under **Enabled Playbooks**, choose which [Playbooks](/playbooks) CI should run.
+2. Under **YAML Files**, copy the generated workflow into your repository's `.github/workflows` directory (set under **Directory Path**).
+
+The workflow calls Testavi with your [CI key](/api-keys) and runs the enabled Playbooks. Runs started this way show the **GitHub** run mode in the [Run Log](/run-log-and-health).
+
+You can also turn on CI for a Playbook from its **Additional Settings → Enable CI/CD Integration**.
+
+### PR Tester
+
+PR Tester tests your pull requests for you. When it is enabled, the GitHub card reads "PR Tester and CI/CD for your repositories".
+
+PR Tester can:
+
+- **Run existing Testavi tests** that cover the change
+- **Suggest test updates** when a change affects a test
+- **Create new tests** for new behavior
+
+Set it up in six steps: **Overview**, **Repositories**, **Deployment**, **Run policy**, **Instructions**, and **Review**. You need the GitHub App with repository access and a web Testavi environment; a Vercel project is optional.
+
+The **Run policy** decides when it runs:
+
+| Setting | Options |
+| --- | --- |
+| First run | **Manual** (comment **@testavi** on the pull request) or **Automatic** (on every new PR, or when a label is added) |
+| After a new commit | **Do nothing**, **Rerun failed tests**, or **Check the full PR again** |
+| Scope | **Any change**, or **Only the changes I describe** |
+
+PR Tester posts its results as a comment on the pull request, with a link to the full results in Testavi. From there, **Rerun** runs the tests that did not pass again on the PR's latest commit.
+
+<Note>
+  PR Tester is turned on for your application by Testavi. Contact us to enable it.
+</Note>
+
+## GitLab
+
+Click **GitLab**, sign in with GitLab, and choose the Playbooks to run. The settings generate the CI configuration with your [CI key](/api-keys). Runs started this way show the **GitLab** run mode.
+
+## Vercel
+
+Connect Vercel to test the latest preview deployment of each pull request:
+
+1. Click **Vercel**, sign in, and choose your project.
+2. In Vercel, under **Protection Bypass for Automation**, create a secret and paste it into Testavi as the **Bypass secret**, so Testavi can open protected preview deployments.
+
+PR Tester and CI runs then use the Vercel preview link for the pull request. If you disconnect Vercel, PR tests use preview links from GitHub instead.

@@ -1,92 +1,55 @@
 ---
-title: "Scenario Tables"
-description: "Run one test across many data variants — coupons, languages, addresses — as a matrix"
+title: "Data Sets"
+description: "Run one test once for each row of data: coupons, accounts, search terms, product variants"
 ---
 
-A scenario table lets you run **one** test across **many** data variants instead of
-cloning the test for each case. Each row is a set of values; the test runs once per
-row, and the results come back as a matrix.
+A Data Set lets you run **one** test across **many** variations of data instead of copying the test for each case. A Data Set is a table: each column is a value your steps can use, and each row is a named scenario. A test that uses the Data Set runs once for each active row.
 
-Think of coupon codes, shipping countries, languages, or search terms: write the
-test once with `{{column}}` placeholders, add a row per case, and run them all.
+Think of coupon codes, user roles, search terms, or shipping addresses: write the test once, add a row per case, and run them all.
 
-## Create a table
+## Create a Data Set
 
 <Steps>
-  <Step title="Open the test's Scenarios tab">
-    Open the test in the editor and go to the **Scenarios** tab to create a table.
+  <Step title="Open Data Sets">
+    Click **Data Sets** in the sidebar, then **New Data Set**. Give it a **Data Set Name**, for example "Pricing Tier Combinations". You can also **Create using CSV**.
   </Step>
   <Step title="Add columns">
-    Each column becomes a `{{column}}` variable. Use **Add column** to define them —
-    for example `coupon_code`, `email`, or `search_term`. Some column names are
-    reserved for locale settings (`locale`, `timezone`, `country`); see
-    [Language & locale testing](/language-locale-testing).
+    Use **Add column** for each value that changes between cases, for example `coupon_code` or `search_term`.
   </Step>
   <Step title="Add rows">
-    Give each row a name and fill in the column values. Each row runs as its own
-    execution.
+    Use **Add scenario row** for each case. Give each row a scenario name and fill in its values. A Data Set can hold up to 1,000 scenarios.
+  </Step>
+  <Step title="Connect it to a collection">
+    Connect the Data Set to the collections that should use it. Each collection can be connected to one Data Set, and all tests in the collection can use its values.
   </Step>
 </Steps>
 
-## Reference columns in steps
+## Use values in steps
 
-Use the column name as a double-brace variable in your step text:
+In a test whose collection is connected to a Data Set, type `[` in a step and pick a column. The step shows the column as a chip, and each run fills in that row's value.
 
 ```text
-Type {{coupon_code}} into the discount field and apply it
-Search for {{search_term}}
-Fill in the contact email with {{email}}
+Type [data: coupon_code] into the discount field and apply it
+Search for [data: search_term]
 ```
 
-Row values are overlaid on top of any [environment variables](/environments-and-secrets) —
-the **row wins** on a name collision.
-
-## Paste from a spreadsheet, import/export CSV
-
-<CardGroup cols={2}>
-  <Card title="Paste from a spreadsheet" icon="clipboard">
-    Copy a block of cells from Google Sheets or Excel and paste it straight into the
-    table — rows and columns are preserved.
-  </Card>
-  <Card title="CSV / TSV import & export" icon="file-csv">
-    **Import** a CSV or TSV file to create rows in bulk, or **Export** the current
-    table to CSV to edit it elsewhere.
-  </Card>
-</CardGroup>
-
-## Generate scenarios with AI
-
-Use **AI: generate scenarios** to have Testavi propose rows for your table — a quick way
-to get a spread of realistic data variants to start from. Review the AI-proposed
-scenarios and keep the ones you want.
-
-## Run rows
-
-Once the table is saved, the test page's main run button becomes **Run N scenarios**
-and starts every enabled row. Inside the Scenarios tab you can also run part of it:
-
-- **Run all rows** — every enabled row runs, each as its own execution.
-- **Run selected** — run only the rows you tick.
-
-Single-test [schedules](/scheduling) expand scenario rows the same way a manual run
-does.
-
-## The results matrix
-
-After a run, the matrix shows one cell per row with its result and timing. Open a
-cell to see that row's full run — verdict, steps, video and logs — just like any
-other run (see [Reading run results](/run-results)).
-
-## Re-run failed rows
-
-When some rows fail, use **Re-run failed rows** to run only those rows again, keeping the
-rest of the matrix intact. If a selected row was disabled or deleted since the last
-run, nothing runs for it and that scenario run is marked failed rather than running
-with no values.
+You can also use a column in the test's URL path, for example to open a different product page for each row.
 
 <Tip>
-  Re-running failed rows is the fast way to confirm a fix without paying for the
-  whole matrix again.
+  Rename a column instead of deleting and re-adding it. Steps refer to columns by id, so a rename carries through to every step, and a column that a step still uses cannot be deleted.
 </Tip>
 
-{/* rev 2026-10-10 */}
+## Control which rows run
+
+Each row can be marked active or inactive with **Mark as active** and **Mark as inactive**, and limited to certain environments with **Choose environments**. Only active rows that match the run's environment are run.
+
+When you run a collection that has a Data Set, the run window includes a **Choose Scenarios** step so you can run every row or pick just the ones you need.
+
+## Import and export CSV
+
+- **Import CSV** creates rows from a CSV file of up to 50 MB. The first column holds the scenario names. Choose **Add to table** to append rows, or **Replace table** to start over. **Download Sample CSV** shows the expected format.
+- **Download CSV** exports the Data Set so you can edit it elsewhere.
+
+## Results
+
+Each row runs as its own test run, so you can open any row's video, steps and logs like any other run. See [Reading run results](/run-results).

@@ -17,10 +17,19 @@
             "group": "Getting Started",
             "pages": [
               "welcome",
+              "plans-and-trial",
               "first-test",
+              "test-templates",
               "prompting-101",
               "common-pitfalls",
               "faq"
+            ]
+          },
+          {
+            "group": "Assistant",
+            "pages": [
+              "assistant",
+              "knowledge"
             ]
           },
           {
@@ -28,7 +37,9 @@
             "pages": [
               "test-step-types",
               "discrete-actions",
-              "javascript-actions"
+              "javascript-actions",
+              "api-calls",
+              "email-testing"
             ]
           },
           {
@@ -37,19 +48,14 @@
               "verify-vs-check",
               "conditional-steps",
               "variables",
+              "login-state",
               "language-locale-testing"
             ]
           },
           {
-            "group": "Scenario Tables",
+            "group": "Data Sets",
             "pages": [
               "scenario-tables"
-            ]
-          },
-          {
-            "group": "Templates",
-            "pages": [
-              "test-templates"
             ]
           },
           {
@@ -57,6 +63,7 @@
             "pages": [
               "suites-and-runs",
               "environments-and-secrets",
+              "playbooks",
               "scheduling",
               "notifications"
             ]
@@ -65,14 +72,29 @@
             "group": "Results & Debugging",
             "pages": [
               "run-results",
+              "run-log-and-health",
               "fast-re-runs"
+            ]
+          },
+          {
+            "group": "Accessibility",
+            "pages": [
+              "accessibility"
+            ]
+          },
+          {
+            "group": "Native Mobile Apps",
+            "pages": [
+              "native-mobile-testing"
             ]
           },
           {
             "group": "Integrations",
             "pages": [
-              "api-keys",
-              "mcp-server"
+              "mcp-server",
+              "github-and-ci",
+              "issue-trackers",
+              "api-keys"
             ]
           },
           {

@@ -1,58 +1,78 @@
 ---
 title: "Write your first test"
+description: "Create a test, choose where it starts, write its steps, and run it"
 ---
 
-## **Creating Your Test**
+<Tip>
+  Prefer to describe what you want? Ask the [Assistant](/assistant) to write the test for you. It can work from a description, a document, a spreadsheet, a pull request, a Jira ticket, or a Loom video.
+</Tip>
+
+## Create the test
 
 <Steps>
-  <Step title="Fill Basic Test Information">
-    Start with the essential details:
-
-    - **Test Name**: Give your test a clear, descriptive title for internal organization
-    - **Test Description**: Add detailed context about the test’s purpose
-    - **Test URL**: The starting URL of your test (complete path, e.g., [**https://your-domain-name.com**](https://your-domain-name.com))
-    - **Viewport Size**: Choose the screen size for test execution
+  <Step title="Open the New Test dialog">
+    On **Home**, click **New**, then **Test**. You can also open a collection in the **Test Catalog** and click **New Test**, then **Web Test**.
   </Step>
-  <Step title="Configure Test Settings">
-    Set up your test configuration:
+  <Step title="Name it and pick a collection">
+    - **Test Name**: name the test for its outcome, for example "User can reset password via email link".
+    - **Collection**: every test lives in a collection. Pick one, or choose **Create New Collection** and give it a name and an optional description.
 
-    - **Authentication Settings**:
-      - Start from logged-in state: Begin test using login state from another test
-      - Save login state: Make this test’s login state available for other tests
-      - [**Learn more about authentication configuration**](#)
-
-    <Info>
-      Using a custom authentication setup? If you encounter any issues, the Testavi team is here to help optimize your configuration. Don’t hesitate to reach out for personalized assistance.
-    </Info>
-    - **File Upload Configuration**:
-      - Include files for upload: Add files needed during test execution
-
-    <Info>
-      Authentication configuration is crucial for tests that require user login states. See our [**authentication guide**](#) for detailed setup instructions.
-    </Info>
+    Click **Create Test**. The test opens in the editor.
   </Step>
-  <Step title="File Uploads">
-    For tests requiring file uploads:
+  <Step title="Set the Test URL">
+    The **Test URL** is where the test starts. Pick one of the saved domains from your [environment](/environments-and-secrets), then add an optional path such as `/login`. Because the domain comes from the environment, the same test can run against production, staging, or any other environment without edits.
+  </Step>
+  <Step title="Write the test steps">
+    Add one step per line in plain English, for example:
 
-    - Specify the files needed for the test
-    - Files must be under **5MB each**
-    - Ensure proper file paths and permissions
+    ```text
+    Click the "Sign in" button
+    Fill out the form with the email and password, and submit
+    Verify "Welcome back" is visible and the URL contains "/dashboard"
+    ```
 
-    <Info>
-      File upload capability is essential for completing tests that interact with file inputs
-    </Info>
+    Type `/` in a step to open the shortcuts menu with browser actions, variables, email steps, JavaScript, and more. See [Test step types](/test-step-types) and [Prompting 101](/prompting-101).
+  </Step>
+  <Step title="Save and run">
+    Click **Save Test**, or **Save and Run** to start a run right away.
   </Step>
 </Steps>
 
-## **Best Practices**
+## Test settings
 
-1. **Clear Naming**: Use descriptive names for your tests
-2. **Proper Verification**: Include [Verify](/verify-vs-check) steps for critical checkpoints
+Each test has a few settings beside its steps.
 
-## **Next Steps**
+<AccordionGroup>
+  <Accordion title="Viewport" icon="display">
+    Run the test on **Desktop**, **Mobile**, or both. Choose a **Screen Size Preset** (MacBook, iPad, iPhone, Galaxy and Pixel models, or **Custom**), or set the **Resolution** and **User Agent** yourself. The defaults are 1440×900 for desktop and 390×844 for mobile.
+  </Accordion>
+  <Accordion title="Login State & Browser Cookies" icon="key">
+    Reuse cookies and login state from a previous test run, so most tests can skip the login screen. Turn on **Save this session** in your login test, and **Use a saved session** in the tests that should start signed in. See [Saved login state](/login-state).
+  </Accordion>
+  <Accordion title="File Uploads" icon="upload">
+    Add files the test uses, for example to test an upload form. You can add up to 20 files, each up to 50 MB.
+  </Accordion>
+  <Accordion title="Advanced" icon="sliders">
+    Change where the agent connects from (**Test Run Location**, see [Language & location testing](/language-locale-testing)), simulate a slower **Network Speed**, add **HTTPS Credentials** for sites behind basic authentication, send extra request **headers**, override routes, and capture a HAR file of the network traffic.
+  </Accordion>
+  <Accordion title="Cached" icon="bolt">
+    Turn on **Cached** to make later runs faster by reusing the steps that passed last time. See [Fast re-runs](/fast-re-runs).
+  </Accordion>
+</AccordionGroup>
+
+## The test page
+
+A test has three tabs:
+
+- **Test Details**: the URL, steps and settings.
+- **Dependencies**: which tests run before or after this one. See [Collections and runs](/suites-and-runs#dependencies).
+- **Run History**: every past run of this test.
+
+Every save creates a version. Open the version history to see what changed, name a version, see the runs made while it was live, or **Restore this version**.
+
+## Next steps
 
 - Write better steps with [Prompting 101](/prompting-101)
-- Run and read results in [Suites & suite runs](/suites-and-runs) and [Reading run results](/run-results)
-- Browse [templates](/test-templates) and the [e-commerce testing guide](/ecommerce-testing-guide)
-
-{/* rev 2026-10-10 */}
+- Learn [Verify steps](/verify-vs-check) and [variables](/variables)
+- Run and read results in [Collections and runs](/suites-and-runs) and [Reading run results](/run-results)
+- Browse the [e-commerce testing guide](/ecommerce-testing-guide)

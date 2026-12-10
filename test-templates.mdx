@@ -1,93 +1,34 @@
 ---
-title: "Test Templates"
-description: "Start from a curated e-commerce template or generate a starter suite from your store URL"
+title: "Ways to Create Tests"
+description: "Let Testavi write your first tests, or generate tests from documents, tickets, pull requests and Loom recordings"
 ---
 
-Templates are ready-made, editable tests with carefully worded steps, so you can
-start from a working test instead of a blank page. Open **Templates** from the
-sidebar to browse the gallery.
+You do not have to start from a blank page. Testavi can write tests for you from your site, your documents, or a recording.
 
-## The e-commerce gallery
+## Your first tests, written for you
 
-Each template is a complete test you can preview, add to a suite, and edit. The
-curated templates are:
+When you start a free trial, Testavi looks at your website, picks its key journeys, and writes and runs up to 3 tests for them in a collection called **First tests**. It only picks journeys it can test safely, without paying, checking out, submitting forms, or signing up. See [Free trial and plans](/plans-and-trial).
 
-<CardGroup cols={2}>
-  <Card title="Homepage loads and key navigation works">
-    Confirms the storefront loads and the primary navigation links go where they
-    should.
-  </Card>
-  <Card title="Search returns relevant products">
-    Checks that searching for a common product term returns relevant results.
-  </Card>
-  <Card title="Collection filter and sort">
-    Opens a collection, applies a filter and a sort order, and verifies the listing
-    updates.
-  </Card>
-  <Card title="Product page: variant selection and add to cart">
-    Selects a required product variant and adds the item to the cart.
-  </Card>
-  <Card title="Cart quantity change and remove">
-    Changes the quantity of a cart line and then removes it, verifying totals update.
-  </Card>
-  <Card title="Price consistency across listing, product page and cart">
-    Captures a product's price on the listing and verifies it stays the same on the
-    product page and in the cart.
-  </Card>
-  <Card title="Coupon / discount code">
-    Applies a discount code in the cart and verifies the total reflects the discount.
-  </Card>
-  <Card title="Checkout up to the payment step (never pay)">
-    Walks checkout through contact and shipping up to the payment step, and stops
-    before paying.
-  </Card>
-  <Card title="Mobile menu and add to cart">
-    On a phone-sized viewport, opens the mobile menu and completes an add-to-cart.
-  </Card>
-  <Card title="Broken links / 404 sweep of key pages">
-    Visits key pages and checks for obvious errors or broken links.
-  </Card>
-  <Card title="Newsletter / contact form validation (no submit)">
-    Checks that the newsletter or contact form validates input, without submitting
-    it.
-  </Card>
-  <Card title="Store in each language">
-    Runs the same journey once per language via a scenario table, checking the page
-    language, currency, and untranslated text.
-  </Card>
-</CardGroup>
+## Ask the Assistant
 
-<Note>
-  The **Store in each language** template comes with a built-in scenario table
-  (English, German, French). See
-  [Language & locale testing](/language-locale-testing) and
-  [Scenario Tables](/scenario-tables).
-</Note>
+The [Assistant](/assistant) writes tests from almost anything. On an empty chat, choose **Generate tests from...** and pick a source:
 
-## Starter suite from a store URL
+- **Upload Spreadsheet**, **Upload Documents**, or **Upload PDF**, such as a test plan or a list of test cases
+- Paste any text, such as a PRD, FRD or Markdown file
+- **PR or Commit**, to cover what a code change touches
+- **Jira Ticket**, to cover a ticket's acceptance criteria
+- **I'll describe the flow myself**
 
-Rather than add templates one at a time, use **Generate a starter suite for my
-store**: enter your store URL, pick the templates you want, and Testavi creates a
-suite with those tests pointed at your store.
+The Assistant proposes the tests, waits for your approval, creates them, and offers to run them.
 
-<Steps>
-  <Step title="Enter your store URL">
-    For example `https://mystore.com`.
-  </Step>
-  <Step title="Pick templates">
-    Choose the templates to include and name the suite.
-  </Step>
-  <Step title="Edit and run">
-    The generated tests use your store URL as their start URL. Open each one and
-    tweak the wording for your store's exact labels before running — see
-    [Prompting 101](/prompting-101) and
-    [the e-commerce testing guide](/ecommerce-testing-guide).
-  </Step>
-</Steps>
+## Turn a Loom recording into steps
 
-<Tip>
-  Templates are starting points. Quote your store's exact button and label text in
-  the steps to make the tests more reliable.
-</Tip>
+Record the journey in Loom and paste the public link into the [Assistant](/assistant). Testavi watches the recording and turns it into draft steps for you to review before any test is created.
 
-{/* rev 2026-10-10 */}
+## Pull requests
+
+With the GitHub integration, Testavi's PR Tester can suggest test updates and create new tests for the changes in a pull request. See [GitHub, GitLab and Vercel](/github-and-ci).
+
+## Write it yourself
+
+Create a test from **Home → New → Test** and write the steps in plain English. See [Write your first test](/first-test) and the [e-commerce testing guide](/ecommerce-testing-guide) for ready-to-adapt examples.

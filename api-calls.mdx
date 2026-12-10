@@ -1,0 +1,57 @@
+---
+title: "API Call Steps"
+description: "Call a backend endpoint as a test step to set up data, check a response, or fetch a token"
+---
+
+An API call step sends an HTTP request from the test, without going through the page. Use it to create test data before a flow, check that a backend returns what you expect, or fetch a token for a later step.
+
+## Add an API call
+
+Open the shortcuts menu (type `/`) and choose **Make an API Call**. The step shows as **API Call · GET** or **API Call · POST** in the editor.
+
+| Field | Notes |
+| --- | --- |
+| **Method** | `GET` or `POST`. |
+| **URL** | The endpoint. Type `{` to insert a variable or `[` to insert a Data Set value. |
+| **Headers** | Pick from your environment's headers or secrets, or add a custom one. |
+| **Query params** | Optional. |
+| **Body** | JSON or raw text, for POST requests. |
+| **Save response to** | Optional. A name to store the response under, for use in later steps. |
+| **Timeout (s)** | Defaults to 30 seconds. |
+| **Expect status** | The status codes that count as success. Defaults to 200, 201, 202 and 204. |
+| **Description** | Required. A short note on what the call is for. |
+
+If the response status is not one you expect, the step fails.
+
+## Use the response later
+
+When you save the response under a name, for example `order`, later steps can use it:
+
+- In a plain step, insert it with the `{` variable picker, like any [extracted value](/variables).
+- Inside another API call, write `{{order}}`.
+
+## Keep secrets out of the step
+
+Choose an environment header or encrypted variable instead of pasting a token into the step. The value is filled in for the environment the test runs in and stays masked in steps, results and logs. See [Environments & secrets](/environments-and-secrets).
+
+## Example
+
+A test that creates a draft order through the API, then checks it in the app:
+
+1. **API call**: `POST https://api.example.com/orders` with a JSON body, an environment header for authentication, and **Save response to** `order`.
+2. `Click "Orders" in the navigation`
+3. `Verify the new order is listed with status "Draft"`
+
+Behind the editor, the API call is stored as a single step:
+
+```text
+API Call: [Create a draft order] {{
+  "url": "https://api.example.com/orders",
+  "method": "POST",
+  "body": { "sku": "TSHIRT-M", "qty": 1 },
+  "save_response_to": "order",
+  "expect_status": [200, 201]
+}}
+```
+
+This is also the format the [Assistant](/assistant) and the [MCP server](/mcp-server) use when they write API call steps for you.

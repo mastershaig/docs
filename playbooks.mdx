@@ -1,0 +1,53 @@
+---
+title: "Playbooks"
+description: "Run collections together across environments, on demand, on a schedule, or from CI, and review the results as a team"
+---
+
+A **Playbook** is a set of collections that run together, on demand or on a schedule. Use one for a quick smoke check before a release, a full nightly regression, or the tests your CI runs on every pull request.
+
+Open **Playbooks** in the sidebar under **Automate**.
+
+## Create a Playbook
+
+Click **Create Playbook** and follow the three steps:
+
+<Steps>
+  <Step title="Plan Details">
+    Name the Playbook (for example "Production - Smoke Tests"), add an optional description of its purpose, and choose the environments and browsers it runs in.
+  </Step>
+  <Step title="Add Collections">
+    Pick the collections to include.
+  </Step>
+  <Step title="Additional Settings">
+    All optional:
+
+    - **Enable CI/CD Integration**: run the Playbook from GitHub or GitLab. See [GitHub, GitLab and Vercel](/github-and-ci).
+    - **Schedule Playbook**: run it automatically. See [Scheduling](/scheduling).
+    - **Alerts**: send results by Email or Slack. See [Notifications](/notifications).
+    - **Auto Retry Failed Tests**: retry a failed test up to 3 times before reporting it as failed.
+  </Step>
+</Steps>
+
+<Tip>
+  Group collections by cadence and audience. Keep a smoke Playbook short enough to wait for, and put the rest in a nightly one.
+</Tip>
+
+## Run a Playbook
+
+Click **Run Playbook** on the Playbook's page. Every collection in it runs in each of its environments.
+
+The Playbook page shows the latest run (with the percentage of tests that passed and the change since the last run), and totals such as **Total Test Runs**, **Pass Rate**, **Avg. Playbook Duration** and **Avg. Test Duration**.
+
+## Review a run
+
+Each Playbook run has a review flow, so your team can go through the results together. For every test, set a review status:
+
+| Status | Meaning |
+| --- | --- |
+| **Unreviewed** | Nobody has looked at it yet. |
+| **Bug** | The failure is a real bug in the product. |
+| **Needs Investigation** | Someone needs to look closer. |
+| **Needs Rework** | The test itself needs fixing. The test moves to drafts until it is fixed. |
+| **Closed** | Nothing more to do. |
+
+You can **Re-Run Test** from the review, and when the review is done, use **Email results** to send the outcome to the people who should know.

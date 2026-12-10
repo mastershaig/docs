@@ -1,101 +1,74 @@
 ---
 title: "Variables"
-description: "Environment and table variables with {{name}} versus runtime 'Remember' values with {name}"
+description: "Capture values with Extract, reuse environment variables and secrets, generate random data, and use Data Set values"
 ---
 
-Testavi has two variable syntaxes, and the number of braces tells them apart.
+Variables let a test use values that are not fixed in its steps: a price read from the page, a password kept in an environment, a random email address, or a row from a Data Set.
 
-<CardGroup cols={2}>
-  <Card title="{{name}} — before the run" icon="gear">
-    **Environment** variables, secrets, and scenario-table **columns**. Their
-    values are filled into your step text *before* the run starts.
-  </Card>
-  <Card title="{name} — during the run" icon="bookmark">
-    **Runtime** values you capture mid-test with `Remember … as {name}` and reuse
-    later in the same run.
-  </Card>
-</CardGroup>
+## Insert a variable
 
-## `{{name}}` — environment and table variables
+Type `{` in a step to open the **Variables** picker. It has two tabs:
 
-Double-brace variables are substituted up front from values you configure outside
-the step text:
+- **Current Test**: values extracted earlier in this test, the email inbox address, and random values.
+- **Environment**: variables and encrypted variables from your [environments](/environments-and-secrets).
 
-- **Environment variables and secrets** defined on a suite environment (for example
-  `{{coupon_code}}` or `{{login_password}}`). See
-  [Environments & secrets](/environments-and-secrets).
-- **Scenario-table columns** — a column named `email` is referenced as `{{email}}`
-  and takes a different value on each row. See [Scenario Tables](/scenario-tables).
+The variable shows as a chip in the step. To insert a value from a [Data Set](/scenario-tables), type `[` instead.
+
+## Extract a value from the page
+
+An **Extract** step captures up to 5 values from the page into named variables. Type `extract` in a step, then fill in:
+
+- **Variable Name**: for example `product_price`. Names start with a letter or underscore and have no spaces.
+- **Extraction Description**: tell Testavi what to capture, for example "Price of the selected product".
+
+Use **Extract Another Variable** to capture more than one value in the same step. Later steps insert the value from the `{` picker.
+
+Written as text, an Extract step looks like this:
 
 ```text
-Type {{coupon_code}} into the discount field and apply it
-Verify the add-to-cart button reads '{{cart_label}}'
+Extract {"ORDER_ID":"the order number shown", "TOTAL":"the order total"}
 ```
 
-If a name has no value, the `{{name}}` text is left in place (so a missing variable
-is visible rather than silently blank).
+Values you extract are also available to [JavaScript steps](/javascript-actions) on `env`, and to tests that depend on this one. See [dependencies](/suites-and-runs#dependencies).
 
-## `{name}` — runtime "Remember" values
+## Environment variables and secrets
 
-Single-brace variables are captured from the page during the run and reused later.
-Start a step with **Remember** (or Store / Save / Capture) and end with `as {name}`:
+Values that differ between environments, such as a coupon code or a login password, belong in the environment rather than in the step:
 
-```text
-Remember the product price as {price}
-...
-Verify the cart line price equals {price}
-```
+- A **Variable** is shown in steps and results as its name and value.
+- An **Encrypted Variable** is typed by the agent but stays masked in steps, results and logs.
 
-The value is read from the page when the Remember step runs, stored, and
-substituted into any later step that uses `{price}`.
+The test uses the value of whichever environment it runs in. See [Environments & secrets](/environments-and-secrets).
 
-<Tip>
-  The editor shows a **Remember** badge on capture steps and autocompletes variable
-  names you have already defined.
-</Tip>
+## Random values
+
+The picker can generate random letters or random digits, for example to sign up with a fresh username every run. You can name a random value and reuse the same value later in the test.
+
+## Data Set values
+
+When a test's collection is connected to a Data Set, type `[` to insert a column. The test then runs once for each row, with that row's value. See [Data Sets](/scenario-tables).
+
+## Variable reference
+
+The editor shows variables as chips. Behind the chips, and when the [Assistant](/assistant) or the [MCP server](/mcp-server) writes steps for you, they use this text form:
+
+| Variable | Text form |
+| --- | --- |
+| Extracted value | `{{{ retrieve_from_memory("orderId") }}}` |
+| Environment variable | `{{{ env_var("Coupon code", 42) }}}` |
+| Encrypted variable | `{{{ encrypted("Password", 17) }}}` |
+| Random letters | `{{{ random(10, "username") }}}` |
+| Random digits | `{{{ random_number(6, "code") }}}` |
+| Reuse a named random value | `{{{ retrieve_random("username") }}}` |
+| Data Set column | `[data: column_name]` |
 
 ## Example: compare a listing price to the cart price
 
-This is the single most useful pattern in e-commerce testing — catch a price that
-changes between the listing, the product page, and the cart:
-
-<Steps>
-  <Step title="Capture the price on the listing">
-    ```text
-    Open a product collection page
-    Remember the price of the first product as {listing_price}
-    ```
-  </Step>
-  <Step title="Confirm it on the product page">
-    ```text
-    Open that product's page
-    Verify the product page price equals {listing_price}
-    ```
-  </Step>
-  <Step title="Confirm it again in the cart">
-    ```text
-    Select any required variant and click Add to cart
-    Open the cart
-    Verify the cart line price equals {listing_price}
-    ```
-  </Step>
-</Steps>
-
-Because the compared values are money, Testavi evaluates the final checks
-deterministically — no AI call, exact to the penny.
-
-<Note>
-  You can also reach captured values from a JavaScript step, where they are
-  available under `env`. See [JavaScript Actions](/javascript-actions).
-</Note>
-
-## Which one do I use?
-
-| I want to… | Syntax | Where the value comes from |
-| --- | --- | --- |
-| Use a coupon code that differs per environment | `{{coupon_code}}` | Environment variable |
-| Run the same test across many data rows | `{{column}}` | Scenario-table column |
-| Keep a secret out of the step text | `{{login_password}}` | Environment secret |
-| Reuse a value read from the page mid-test | `{price}` | `Remember … as {price}` |
-
-{/* rev 2026-10-10 */}
+```text
+Extract {"listing_price":"the price of the first product in the list"}
+Click the first product
+Verify the product page price equals {{{ retrieve_from_memory("listing_price") }}}
+Select any required options and click "Add to cart"
+Open the cart
+Verify the cart line price equals {{{ retrieve_from_memory("listing_price") }}}
+```

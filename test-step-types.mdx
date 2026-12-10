@@ -3,39 +3,63 @@ title: 'Test Step Types'
 description: 'Overview of the test steps available in Testavi'
 ---
 
-Testavi reads the first word of each step to decide its kind. The editor shows a
-coloured badge for each so you can see at a glance what a step does.
+Most steps are plain English, and the agent works out how to do them. Some steps have a special type with their own badge in the editor. Type `/` in a step to open the shortcuts menu and insert any of them.
 
-## Discrete Actions
+## Plain actions
 
-Basic browser interactions like click, type, hover, scroll, wait, and select. These
-form the building blocks of your tests. See [Discrete Actions](/discrete-actions).
+Clicking, typing, selecting, scrolling, hovering, waiting, dragging and key presses, written in plain English. See [Actions](/discrete-actions).
 
-## Verify (hard check)
+```text
+Click the "Add to cart" button
+```
 
-Validate page content and state. A failed **Verify** step fails the whole run — use
-it for the things that must be true.
+## Verify
 
-## Check (soft check)
+A step that starts with **Verify** is a visual check of the page. A failed Verify fails the test. See [Verify steps and checks](/verify-vs-check).
 
-Like Verify, but a failure is recorded as a warning and does **not** fail the run.
-Use it for nice-to-haves. See [Verify vs Check](/verify-vs-check).
+```text
+Verify "Welcome, John" is visible and the URL contains "/dashboard"
+```
 
-## Conditional (If / skip)
+## Extract
 
-Handle optional elements such as cookie banners and popups — "If a banner appears,
-close it, otherwise skip". An absent element is a clean skip, never a failure. See
-[Conditional Steps](/conditional-steps).
+Capture up to 5 values from the page into named variables and reuse them in later steps. Shortcut: type `extract`. See [Variables](/variables).
 
-## Remember (capture a value)
+## Browser actions
 
-Capture a value from the page — `Remember the price as {price}` — and reuse it in a
-later step. Combined with `{{environment}}` and `{{column}}` variables, this enables
-dynamic data flows. See [Variables](/variables).
+Redirect to a URL, go back, open a new tab, refresh the page, or close a tab opened by a browser action. Shortcut: `/` then **In Browser Actions**. See [JavaScript and browser actions](/javascript-actions).
 
 ## JavaScript
 
-Execute custom JavaScript code for advanced interactions and complex scenarios that
-require programmatic control. See [JavaScript Actions](/javascript-actions).
+Run your own JavaScript on the page. Shortcut: type `//`. See [JavaScript and browser actions](/javascript-actions).
 
-{/* rev 2026-10-10 */}
+## API call
+
+Call a backend HTTP endpoint as a step, to set up data, check a response, or fetch a token. Shortcut: **Make an API Call**. See [API call steps](/api-calls).
+
+## Email
+
+Create a Testavi inbox, receive an email, open it and act on it. Shortcut: type `@`. See [Email steps](/email-testing).
+
+## Log
+
+Check the network requests and console messages captured so far in the run. Shortcut: type `log`.
+
+```text
+[LogTool] verify a POST request was made to /api/checkout
+[LogTool] verify the response for /api/user returned status 200
+[LogTool] verify no requests to /api/error occurred
+```
+
+## Canvas Click
+
+Click a visual position on the page described in plain words, useful for canvas-based widgets, maps and charts. Shortcut: type `canvas`. Canvas Click is turned on per application; ask Testavi if you need it.
+
+## Variables and data
+
+- Type `{` to insert a variable: an extracted value, an environment variable or secret, or a random value. See [Variables](/variables).
+- Type `[` to insert a value from a [Data Set](/scenario-tables).
+
+## Native app steps
+
+Native iOS and Android tests add native commands, deep links, and app restarts. See [Native mobile app testing](/native-mobile-testing).

@@ -3,9 +3,28 @@ title: "Prompting 101 Guide"
 description: "Learn how to write clear, reliable test instructions for consistent results"
 ---
 
-## Core Principles
+Testavi's agent reads each step and works out how to do it on the page in front of it. The clearer the step, the more reliable the test.
 
-### 1. Descriptive Elements
+## Write from the user's point of view
+
+Describe what a user does at that point, with intent, rather than every click it takes. The agent works out the how.
+
+```text
+Fill out the form with the email and password, and submit
+```
+
+One step can ask for any of these:
+
+| Kind | Examples |
+| --- | --- |
+| Clicking | `Click the "Submit" button` · `Double click the first result` · `Right click the avatar` |
+| Typing | `Enter "hello@example.com" in the Email field` · `Type the password and press Enter` |
+| Selecting | `Select "United States" from the Country dropdown` · `Check the "Remember me" checkbox` |
+| Scrolling | `Scroll down to the pricing section` · `Scroll the sidebar to the "Billing" option` |
+| Hovering | `Hover over the user avatar` |
+| Waiting | `Wait for the loading spinner to disappear` |
+
+## Describe elements clearly
 
 <AccordionGroup>
   <Accordion title="Level 1: Basic Text" icon="sparkles">
@@ -16,73 +35,51 @@ description: "Learn how to write clear, reliable test instructions for consisten
   <Accordion title="Level 2: Position Context" icon="sparkles">
     ![Prompting Positional](/images/prompting_positional.png)
 
-    _Better - adds positional context_
+    _Better: adds positional context_
   </Accordion>
-  <Accordion title="Level 3: Surrounding Elements">
+  <Accordion title="Level 3: Surrounding Elements" icon="sparkles">
     ![Prompting Surrounding](/images/prompting_surrounding.png)
 
-    _Best - provides complete context_
+    _Best: provides complete context_
   </Accordion>
 </AccordionGroup>
 
-### 2. Verify States
+Quote the exact text of buttons and labels, for example `Click the "Submit Order" button` rather than "click the button".
 
-Always begin with 'Verify' to check for:
+## Check results with Verify
 
-- Element presence
+A step that starts with **Verify** is a visual check of the page as it is at that moment. A failed Verify fails the test.
 
-  ![Verify Ex 3](/images/verify_ex_3.png)
-- Content Validation
+![Verify Ex 3](/images/verify_ex_3.png)
 
-  ![Verify Ex 4](/images/verify_ex_4.png)
+![Verify Ex 4](/images/verify_ex_4.png)
 
-## Writing Steps
+- Verify at meaningful checkpoints: after a submit, after navigation, and at the end of the flow.
+- Verify what a user would notice: visible text, URL changes, elements on the page.
+- One Verify step can and should check several things at once.
+- A Verify step only looks. Put any click, scroll or typing in the step before it.
 
-Testavi reads the first word of each step to decide what kind of step it is, and the
-editor shows a coloured badge for each kind:
+See [Verify steps and checks](/verify-vs-check).
 
-<Columns cols={2}>
-  <Card title="Action" icon="hand-pointer">
-    Click, Type, Hover, Scroll, Wait, Upload, or Select — the things the test *does*.
-  </Card>
-  <Card title="Verify" icon="circle-check">
-    A **hard** check — the test fails if it is not true. See [Verify vs Check](/verify-vs-check).
-  </Card>
-  <Card title="Check" icon="triangle-exclamation">
-    A **soft** check — recorded as a warning but does not fail the run.
-  </Card>
-  <Card title="If / skip" icon="code-branch">
-    A [conditional step](/conditional-steps) for optional elements — "If … otherwise skip".
-  </Card>
-  <Card title="Remember" icon="bookmark">
-    Capture a value from the page to reuse in a later step. See [Variables](/variables).
-  </Card>
-  <Card title="JavaScript" icon="code">
-    Run custom JavaScript code (start the step with `//`). See [JavaScript Actions](/javascript-actions).
-  </Card>
-</Columns>
+## Best practices
 
-## Best Practices
+1. **Start on the right page**: set the start page with the test's URL, not with a navigation step.
+2. **Verify early and at the end**: catch problems where they happen, and end every test with a Verify.
+3. **Name inner scrolls**: say which sidebar or modal to scroll, or the agent scrolls the whole page.
+4. **Wait for slow content**: add a step like `Wait for the dashboard to load` before checking content that loads late.
+5. **Capture, don't repeat**: use an [Extract](/variables) step to reuse a value read from the page.
+6. **Same steps, different data**: use a [Data Set](/scenario-tables) instead of copying the test.
+7. **JavaScript as backup**: use [JavaScript steps](/javascript-actions) when plain English is not enough.
 
-1. **Start Simple**: Begin with discrete actions for common interactions
-2. **Validate Early**: Use [Verify](/verify-vs-check) steps to catch issues quickly
-3. **One thing per step**: Keep actions and checks in separate steps
-4. **Capture, don't repeat**: Use [Remember](/variables) to reuse a value instead of hard-coding it
-5. **JavaScript as Backup**: Use JavaScript actions when other options aren't sufficient
+## Common pitfalls
 
-## Common Pitfalls
+1. **Vague descriptions**: "click the button" when the page has several.
+2. **Acting inside a Verify step**: "Verify the item is in the cart" when the cart has to be opened first.
+3. **Skipping verifications**: a test with no Verify step proves very little.
+4. **Missing waits**: checking content before it has loaded.
 
-1. **Multiple Actions**: Combining multiple actions in one step
-2. **Vague Descriptions**: Using unclear element descriptions
-3. **Missing Brackets**: Forgetting to enclose values or elements
-4. **Skipping Verifications**: Not validating important states
-5. **Implicit Waits**: Not specifying wait durations
-
-## Next Steps
+## Next steps
 
 - Try writing your [first test](/first-test)
-- Explore [available actions](/discrete-actions)
-- Learn [Verify vs Check](/verify-vs-check) and [Variables](/variables)
+- Explore [test step types](/test-step-types) and [actions](/discrete-actions)
 - Read the [e-commerce testing guide](/ecommerce-testing-guide)
-
-{/* rev 2026-10-10 */}

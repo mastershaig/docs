@@ -1,0 +1,25 @@
+---
+title: "Knowledge & Warning Suppression"
+description: "Teach Testavi which warnings to ignore, and manage what it has learned"
+---
+
+While a test runs, Testavi notes small problems it sees, such as a cosmetic glitch, as **warnings**. Warnings do not fail the run. Some warnings are expected on your site, and you can teach Testavi to stop raising them.
+
+## Suppress a warning
+
+On the run page, find the warning and click **Suppress**. The [Assistant](/assistant) opens with the request filled in. It looks at the warning, confirms what should be ignored, and saves it as a memory. From then on, the test runner stops raising warnings that memory covers.
+
+## The Knowledge page
+
+**Knowledge** in the sidebar lists everything Testavi has learned this way. Each memory shows:
+
+- **Original warning**: the warning that started it.
+- **Testavi's Observation**: what Testavi learned, in plain words.
+- **Screenshot**: what the page looked like.
+- Where it applies: its classification, environments and test type.
+
+For each memory you can:
+
+- **Enable** or **Disable** it.
+- **Edit with AI** to change what it covers, then **Save Edits**.
+- **Delete** it. The test runner then stops suppressing the warnings it covered.

@@ -1,66 +1,64 @@
 ---
-title: 'JavaScript Actions'
-description: 'Guide to using JavaScript steps and custom functions in Testavi tests'
+title: 'JavaScript and Browser Actions'
+description: 'Navigate with browser actions and run your own JavaScript in a test'
 ---
 
-JavaScript actions allow you to execute custom JavaScript code during your test execution. This powerful feature enables complex interactions, data manipulation, and custom validations that may not be covered by standard actions.
+## Browser actions
 
-## Steps
+Browser actions are ready-made steps for moving around in the browser. Type `/` in a step and choose **In Browser Actions**:
 
-### 1. Add a JavaScript Action
+| Action | What it does |
+| --- | --- |
+| **Redirect** | Go to a URL. You can redirect to a full URL or append a path to the current one. |
+| **Go Back** | Go back to the previous page. |
+| **Open a new tab** | Open a URL in a new browser tab. |
+| **Refresh the page** | Reload the current page. |
+| **Close the current tab** | Close a tab opened by a browser action. |
 
-Begin by typing `//` to open the Javascript interface.
+<Warning>
+  A redirect uses a fixed domain, so every step after it runs on that domain whatever environment the run uses. To start a test on a page, set the page in the test's [URL](/first-test) instead of redirecting.
+</Warning>
 
-### 2. Write Your JavaScript Code
+## JavaScript steps
 
-Write custom Javascript code, with support for synchronous and asynchronous functions, as well as multi-line Javascript code.
+A JavaScript step runs your own code on the current page. Use it for things plain English cannot do well, such as calling an API from the page, preparing data, or interacting with an unusual widget.
 
-### 3. Execute Code and View Results
+<Steps>
+  <Step title="Add the step">
+    Type `//` in a step, or choose **Write a Javascript Step** from the shortcuts menu.
+  </Step>
+  <Step title="Describe it">
+    Add a short **description** of what the code does. It is required and is what you see in the step list and in results.
+  </Step>
+  <Step title="Write the code">
+    Write your JavaScript. Multi-line code and `async`/`await` are supported.
+  </Step>
+</Steps>
 
-After executing your JavaScript code, you can view the output of your JavaScript execution, any returned values from your code, and execution status and completion information.
+If your code returns a value, the agent receives it as context for the later steps.
 
-## Using Javascript with Variables
+## Using variables in JavaScript
 
-You can write Javascript actions with extracted variables. These variables will be stored under `env`.
+Values captured earlier in the test with an [Extract](/variables) step are available on `env`, for example `env.ORDER_ID`.
 
-Example of a Javascript action with an extracted variable.
-
-## JavaScript Code Examples
-
-Here are some common examples of JavaScript actions:
+## Examples
 
 ```javascript
-// Navigate to a new page
-window.location = "https://example.com"
+// Dismiss a cookie banner by its id
+document.getElementById("cookie-accept").click();
 
-// Refresh the current page
-window.location.reload()
-
-// Make an API call
-const response = await fetch('https://api.example.com/data', {
-  method: 'GET',
-  headers: {
-    'Content-Type': 'application/json'
-  }
-});
+// Call an API from the page and return the result to the agent
+const response = await fetch("/api/cart", { headers: { "Content-Type": "application/json" } });
 const data = await response.json();
+return data.items.length;
 
-// Manipulate DOM elements
-document.querySelector('.my-element').click()
+// Use a value captured by an earlier Extract step
+return env.ORDER_ID;
 ```
 
-## Best Practices
+## Best practices
 
-- Keep your JavaScript code focused and specific to the task
-- Use async/await for asynchronous operations
-- Handle potential errors with try/catch blocks
-- Add comments to explain complex logic
-- Test your JavaScript code thoroughly before adding it to your test suite
-
-## Important Notes
-
-- JavaScript actions run in the context of the current page
-- You have access to the full browser JavaScript API
-- Returned values are stored and visible in test steps
-- Multi-line code is supported
-- Both synchronous and asynchronous functions can be used
+- Keep each step focused on one task.
+- Use `async`/`await` for asynchronous work.
+- Handle errors with `try`/`catch` where a failure is expected.
+- Prefer plain-English steps and [API call steps](/api-calls) when they can do the job.

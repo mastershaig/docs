@@ -1,70 +1,53 @@
 ---
-title: "Verify vs Check"
-description: "Hard checks that fail a test versus soft checks that only warn"
+title: "Verify Steps and Checks"
+description: "How Verify steps work, when to use a check step instead, and how warnings are reported"
 ---
 
-Testavi has two kinds of assertion step. The word you start the step with decides
-whether a failure stops the test or is only recorded as a warning.
+Assertions are how a test proves something. Testavi gives you two ways to write them, and the difference is whether the step may act on the page first.
 
 <CardGroup cols={2}>
-  <Card title="Verify — hard check" icon="circle-check">
-    A failed **Verify** step fails the whole test run. Use it for the things that
-    must be true.
+  <Card title="Verify: look, don't touch" icon="circle-check">
+    A step that starts with **Verify** is a visual check of the page exactly as it is. It never clicks, types or scrolls. A failed Verify fails the test.
   </Card>
-  <Card title="Check — soft check" icon="triangle-exclamation">
-    A failed **Check** step is recorded as a warning but does **not** fail the
-    run. Use it for nice-to-haves and secondary details.
+  <Card title="Check or Validate: find, then confirm" icon="magnifying-glass">
+    A plain step such as **Check that…** or **Validate that…** is handled by the action agent, which can scroll, search or navigate to find what it needs before confirming it.
   </Card>
 </CardGroup>
 
-## When to use each
+## Verify
 
-Start a step with **Verify** when a failure means the feature is broken:
+Use Verify when what you are checking is already on screen, for example right after a submit or a page load.
 
-- `Verify the cart shows 2 items`
-- `Verify the order total equals $9,390.00`
-- `Verify the payment step is shown`
+```text
+Verify "Welcome, John" is visible and the URL contains "/dashboard"
+Verify the cart shows 2 items and the subtotal is "$59.98"
+```
 
-Start a step with **Check** for conditions that are worth noting but should not
-sink an otherwise-passing run:
+- One Verify step can and should check several things. Avoid several Verify steps in a row.
+- Put any action in the step before the Verify.
+- Do not open a test with a Verify unless the page is guaranteed to be ready on load. Dismiss pop-ups, accept banners and log in first.
+- End every test with a Verify step.
 
-- `Check that a free-shipping banner is visible`
-- `Check that the product has at least one review`
-- `Check that the order total is lower than {total_before} when the code is valid`
+In the editor, Verify steps carry a purple **Verify** badge.
 
-<Tip>
-  In the test editor each step shows a coloured badge for its kind — **Verify**
-  (green, hard) and **Check** (amber, soft) — so you can see at a glance which
-  steps can fail the run.
-</Tip>
+## Check and Validate
 
-## How Testavi decides
+When the thing you want to confirm needs a scroll or a search to reach, write it as a check step instead:
 
-Many Verify and Check steps are evaluated **deterministically in the browser with
-no AI call** — URL contents, visible text, counts, and money/number comparisons.
-When a step is ambiguous or visual (for example "the layout looks right"),
-Testavi falls back to an AI judge. Either way, the Verify/Check distinction is the
-same: Verify can fail the run, Check cannot.
+```text
+Check that the item appears in the cart
+Validate that the order confirmation is displayed
+```
 
 <Warning>
-  Keep one assertion per step and keep actions out of assertion steps. A step
-  like "Verify the price and add it to the cart" mixes a check with an action —
-  split it into a `Verify` step and a separate action step. See
-  [Common Pitfalls](/common-pitfalls).
+  A Verify step that needs an action, such as "Verify the item appears in the cart" when the cart is below the fold, can fail because Verify never scrolls. Use a check step, or add a scroll step before the Verify.
 </Warning>
 
-## Why soft checks exist
+## Bugs and warnings
 
-A soft check lets you assert on details that are legitimately variable — a promo
-banner that only shows some of the time, an optional review count — without making
-your test flaky. The result still appears in the run report, so you can see when a
-soft check failed, but the run verdict stays green as long as every **Verify**
-passed.
+When a Verify step finds a problem, Testavi rates how serious it is:
 
-<Tip>
-  End every test with a **Verify** step. On a fast re-run, passed steps are
-  replayed and only Verify steps are re-evaluated fresh — a closing Verify makes
-  sure a replay still proves something. See [Fast re-runs](/fast-re-runs).
-</Tip>
+- A **severe** problem or an **error** fails the step and stops the test, with a description of the defect and its effect on users.
+- A small, cosmetic problem is recorded as a **warning**. The step can still pass and the test carries on.
 
-{/* rev 2026-10-10 */}
+Warnings show on the run page and in the **Warnings** tab of [Health](/run-log-and-health). If a warning is expected for your site, you can teach Testavi to ignore it. See [Knowledge and warning suppression](/knowledge).

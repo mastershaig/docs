@@ -1,0 +1,51 @@
+---
+title: "Accessibility Checks"
+description: "Find barriers for keyboard and screen-reader users on the pages your tests visit"
+---
+
+Testavi can check the pages your tests visit for accessibility barriers, so you find problems for keyboard and screen-reader users as part of your normal testing.
+
+<Note>
+  Accessibility checks are turned on per application. When they are on for yours, **Accessibility** appears in the sidebar under **Monitor**. Contact Testavi to turn them on.
+</Note>
+
+## What is checked
+
+- **WCAG 2.0, 2.1 and 2.2, levels A and AA**, using the industry-standard axe-core rules, plus accessibility best-practice rules.
+- **Keyboard reachability**: whether interactive elements can be reached with the keyboard.
+- Findings are reviewed by AI to cut down noise before they reach you.
+
+Checks run while your tests run, so the pages and states your tests reach, including signed-in areas, are covered without extra work.
+
+## The Accessibility Dashboard
+
+The dashboard gives you an **Accessibility score** out of 100, the number of **Critical**, **Severe** and **Moderate** issues, and what changed **Since last report**.
+
+The accessibility section also includes:
+
+| Page | What it shows |
+| --- | --- |
+| **Issues** | Every finding, with its evidence. |
+| **Screens** | The pages and states that were checked. |
+| **Coverage** | How much of your site is covered: pages, interactive states, key flows, signed-in areas, devices, and how fresh the results are. |
+| **SEO** | Search-related findings from the same pages. |
+| **Reports** | Shareable reports. |
+
+## On a run
+
+When a run collected accessibility findings, its run page has an **Accessibility** tab with the findings for that run and a plan for fixing them. See [Reading run results](/run-results).
+
+## Reports
+
+On **Reports**, click **Generate report** to create a report you can share. Each report can be downloaded as:
+
+- **Executive summary PDF**
+- **Detailed audit PDF**
+- **Developer handoff** (Markdown)
+- **Raw report data** (JSON)
+
+By default you can generate 2 reports per application every 7 days.
+
+## From your AI tools
+
+When accessibility is enabled, the [MCP server](/mcp-server) also offers accessibility tools, so you can read findings and fix plans from your coding assistant.

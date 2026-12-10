@@ -1,46 +1,53 @@
 ---
 title: "Notifications"
-description: "Get one summary per suite run via Slack, email, or a webhook"
+description: "Get test results in Slack or by email, per Playbook or for every test"
 ---
 
-Testavi can tell you when a suite run finishes. You get **one summary per suite
-run** — not one message per test — so a suite of 20 tests produces a single
-notification. Configure these under **Integrations** in the sidebar.
+Testavi can tell you about results in Slack and by email. Connect the channels once, then choose what you want to hear about for each Playbook and for your whole application.
 
-## Channels
+## Connect Slack and email
 
-<CardGroup cols={3}>
+Open your profile menu and choose **Integrations**. Under **Notifications**:
+
+<CardGroup cols={2}>
   <Card title="Slack" icon="slack">
-    Post the suite-run summary to a connected Slack workspace.
+    Click **Connect Slack workspace** and sign in with Slack to post to any channel and get daily summaries. Invite the bot to a channel with `/invite @Testavi`. Under **Advanced**, you can paste a Slack **Incoming webhook URL** instead.
   </Card>
   <Card title="Email" icon="envelope">
-    Email the suite-run summary.
-  </Card>
-  <Card title="Webhook" icon="webhook">
-    POST a JSON summary to a URL of your choice — for example to drive your own
-    automation.
+    Click **Connect** on the Email card to receive test result notifications by email.
   </Card>
 </CardGroup>
 
-## Notification preferences
-
-Choose when to be notified — for example **when a test fails**, or also **when a test
-passes**.
-
-## Webhooks
-
-Add a **Webhook URL** (for example `https://hooks.example.com/testavi`) to receive a
-JSON payload for each suite run. Requests are sent with a timeout.
-
-<Warning>
-  For safety, webhook URLs that point at loopback, private, or cloud-metadata
-  addresses are refused by default.
-</Warning>
-
 <Note>
-  Notifications are the only channels Testavi sends to today: Slack, email, and
-  webhook, as a single summary per suite run. Pair them with
-  [scheduling](/scheduling) for hands-off monitoring.
+  Slack is set up on request. If **Connect Slack workspace** does not work for your workspace, use the **Incoming webhook URL** option or contact Testavi.
 </Note>
 
-{/* rev 2026-10-10 */}
+## Playbook alerts
+
+In a Playbook's **Additional Settings**, the **Alerts** section has an Email tab and a Slack tab.
+
+**Slack** offers four modes:
+
+| Mode | What you get |
+| --- | --- |
+| **On finish** | One summary when the Playbook run finishes. |
+| **Every run** | A message after each test run, including retries, whether it passes or fails. |
+| **Final fail** | A message for each test still failing on its final retry. |
+| **Every fail** | A message each time a test fails, including retries. |
+
+**Email** recipients each choose **Always**, **If tests fail**, or **Never**. Turn on **Send after review** to email recipients when someone reviews a run and clicks **Email results**. See [Playbooks](/playbooks#review-a-run).
+
+## Application-wide alerts
+
+In the Slack and Email notification settings you can also turn on:
+
+- **Test result alerts** (Slack): a message each time a test finishes. Choose **When a test fails**, **When a test passes**, or both.
+- **Daily summary** (Slack and Email): one message at the end of each day with every test result.
+
+## Bug tickets
+
+To file failures in your issue tracker instead of a chat channel, connect Jira, Linear, Azure DevOps or ClickUp. See [Issue trackers](/issue-trackers).
+
+<Tip>
+  Pair alerts with a [schedule](/scheduling) for hands-off monitoring.
+</Tip>

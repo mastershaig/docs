@@ -1,41 +1,24 @@
 ---
-description: "Avoid these common authoring mistakes to ensure your tests run reliably and clearly communicate intent"
+description: "Avoid these common authoring mistakes to keep your tests reliable and clear"
 title: "Common Pitfalls When Writing Tests in Testavi"
 ---
 
 <AccordionGroup>
-  <Accordion title="1. Incorrect or Misformatted Starting URL">
+  <Accordion title="1. Starting on the wrong page">
     **What happens:**
 
     Tests fail immediately or start on the wrong page.
 
-    **Why it matters:**
+    **What to do:**
 
-    The Start URL is where Testavi begins your test flow—it must be complete and properly formatted.
+    Set where the test starts in its **Test URL**: pick the domain from your environment, then add the path, for example `/login`. Copy the path from your browser's address bar so it is exact.
 
-    **Correct example:**
-
-    Always include `https://` and the complete URL.
-
-    ![Screenshot2026 01 15at01 44 57](/images/Screenshot2026-01-15at01.44.57.png)
-
-    **Incorrect examples:**
-
-    - Missing protocol (`https://`)
-
-      ![Screenshot2026 01 15at01 45 31](/images/Screenshot2026-01-15at01.45.31.png)
-    - Incomplete URLs
-
-      ![Screenshot2026 01 15at01 45 43](/images/Screenshot2026-01-15at01.45.43.png)
-
-    <Tip>
-      Always copy and paste the URL directly from the browser's address bar.
-    </Tip>
+    Because the domain comes from the environment, the same test runs against staging and production without edits.
   </Accordion>
-  <Accordion title="2. Mixing Actions Inside 'Verify' Steps">
+  <Accordion title="2. Acting inside a Verify step">
     **What happens:**
 
-    Tests become semantically unclear or are misinterpreted.
+    A Verify step only looks at the page. If it needs a click or a scroll to see what it checks, it fails.
 
     **Bad example:**
 
@@ -45,86 +28,71 @@ title: "Common Pitfalls When Writing Tests in Testavi"
 
     ![Screenshot2025 07 05at10 53 16AM](/images/Screenshot2025-07-05at10.53.16AM.png)
 
-    Separate verification and action into distinct steps.
-
     **Rule of thumb:**
 
-    - **Actions** = things the test does (e.g., click, scroll)
-    - **Verifications** = things the test checks (e.g., visible, present)
+    - **Actions** are things the test does (click, type, scroll).
+    - **Verify steps** are things the test checks on the page as it is.
 
-    Keep them in separate steps.
+    Put the action in the step before the Verify, or use a check step such as "Check that…", which may scroll to find what it needs. See [Verify steps and checks](/verify-vs-check).
   </Accordion>
-  <Accordion title="3. Using Go to URL Inside Test Steps">
-    **What happens:** Testavi can't interpret "Go to URL" commands mid-test, causing scripts to fail.
+  <Accordion title="3. Typing a URL to navigate mid-test">
+    **What happens:**
+
+    A plain-English step like "Go to https://…" is not reliable, because the agent does not navigate from free text.
 
     **Bad example:**
 
     ![Screenshot2025 07 05at11 54 00AM](/images/Screenshot2025-07-05at11.54.00AM.png)
 
-    **Good example:**
+    **What to do:**
 
-    - Set the Start URL in your test's settings
-
-      ![Screenshot2025 07 05at11 54 57AM 1](/images/Screenshot2025-07-05at11.54.57AM-1.png)
-    - Use actions for in-test navigation (e.g., click on navigation links)
+    - Start the test on the right page with its **Test URL**.
+    - Move around by clicking links, as a user would.
 
       ![Screenshot2025 07 05at11 58 12AM](/images/Screenshot2025-07-05at11.58.12AM.png)
+    - When you really need to jump to a URL, use the **Redirect** [browser action](/javascript-actions). Keep in mind that a redirect fixes the domain for the rest of the test.
   </Accordion>
-  <Accordion title="4. Scrolling">
+  <Accordion title="4. Scrolling inside containers">
     **What happens:**
 
-    The agent only interacts with elements in view unless instructed otherwise. Tests may fail to locate off-screen elements.
+    The agent scrolls the page to find elements, but a sidebar, modal or list with its own scroll bar can hide what it needs.
 
     **What to do:**
 
-    Explicitly include scroll steps before verifications or actions.
+    Name the container in a scroll step, for example `Scroll the sidebar to the "Billing" option`.
 
-    ![Screenshot2025 07 05at12 09 50PM](/images/Screenshot2025-07-05at12.09.50PM.png)
-
-    The agent will also scroll to find out-of-viewport items, but specifying scrolls improves test stability. See Discrete Actions: Scroll.
-
-    <Info>
-      Remember that the agent sees only what a human sees. Include scroll instructions to ensure consistent element visibility.
-    </Info>
+    See [Actions: Scroll](/discrete-actions#scroll).
   </Accordion>
-  <Accordion title="5. Over-handling cookie banners and popups">
+  <Accordion title="5. Cookie banners and pop-ups">
     **What happens:**
 
-    Authors add extra steps to close every cookie banner or newsletter popup, which
-    makes tests longer and can misfire.
+    A banner or pop-up shows on some runs but not others, and the test trips over it.
 
     **What to do:**
 
-    Testavi automatically dismisses common cookie/consent banners and newsletter
-    modals before actions and before Verify steps. Only add a
-    [conditional step](/conditional-steps) ("If … otherwise skip") for an optional
-    element that is specific to your store and not caught automatically.
+    Add a [conditional step](/conditional-steps) such as `If a cookie banner is displayed, click "Accept"`. When the banner is not there, the step is skipped and the test carries on.
   </Accordion>
-  <Accordion title="6. Using Verify when a soft Check is enough (and vice-versa)">
+  <Accordion title="6. Copying a test for each piece of data">
     **What happens:**
 
-    A `Verify` on a variable detail (a promo banner that only shows sometimes) makes
-    the test flaky; a `Check` on something critical lets a real bug slip through.
+    Five copies of the same test with different coupon codes are five tests to maintain.
 
     **What to do:**
 
-    Use **Verify** (hard) for things that must be true and **Check** (soft) for
-    nice-to-haves. See [Verify vs Check](/verify-vs-check).
+    Keep one test and add a [Data Set](/scenario-tables) with a row per case.
   </Accordion>
 </AccordionGroup>
 
-## ✅ Authoring Do's & Don'ts
+## Authoring do's and don'ts
 
-| ❌ Don't                          | ✅ Do                                                         |
-| -------------------------------- | ------------------------------------------------------------ |
-| Use incomplete or incorrect URLs | Use full URLs including `https://`, copy directly            |
-| Mix actions and verifications    | Keep actions and checks in separate steps                    |
-| Use "Go to URL" mid-test         | Set the start URL in test settings                           |
-| Omit scroll instructions         | Explicitly include scroll steps before actions/verifications |
+| Don't | Do |
+| --- | --- |
+| Start on the wrong page | Set the Test URL's domain and path |
+| Click or scroll inside a Verify step | Act in the step before, then Verify |
+| Type "Go to URL" mid-test | Click through, or use the Redirect browser action |
+| Leave inner scroll areas unnamed | Name the sidebar or modal to scroll |
+| Copy tests to change data | Use a Data Set |
 
 <Tip>
-  Next: learn [Verify vs Check](/verify-vs-check), [Variables](/variables), and read
-  the [e-commerce testing guide](/ecommerce-testing-guide) for reliable example tests.
+  Next: learn [Verify steps and checks](/verify-vs-check) and [Variables](/variables), and read the [e-commerce testing guide](/ecommerce-testing-guide) for reliable example tests.
 </Tip>
-
-{/* rev 2026-10-10 */}

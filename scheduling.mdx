@@ -1,45 +1,43 @@
 ---
 title: "Scheduling"
-description: "Run suites automatically on an interval, at a time of day, or on a cron expression"
+description: "Run Playbooks automatically and see every scheduled run on the Calendar"
 ---
 
-Schedules run a suite automatically so you catch regressions without clicking **Run
-suite** yourself. Create one from the **Scheduler** in the sidebar.
+Schedules run a [Playbook](/playbooks) automatically, so you catch regressions without starting runs yourself. Open **Calendar** in the sidebar under **Automate** to see and manage them.
 
-## Schedule types
+## Create a schedule
 
-<CardGroup cols={3}>
-  <Card title="Interval" icon="arrows-rotate">
-    Run every N minutes, hours, or days.
-  </Card>
-  <Card title="Time of day" icon="clock">
-    Run at a specific `HH:MM` on chosen weekdays, in an IANA timezone.
-  </Card>
-  <Card title="Cron" icon="code">
-    A standard cron expression, e.g. `0 9 * * 1-5` (weekdays at 09:00).
-  </Card>
-</CardGroup>
+On the Calendar, click **Schedule Playbook**, pick the Playbook, and set:
 
-For a time-of-day or cron schedule, pick the IANA **timezone** (for example
-`America/New_York` or `Europe/Berlin`) so the schedule fires at the local time you
-expect.
+| Setting | Options |
+| --- | --- |
+| **Start Date** | The first day the schedule runs. |
+| **Frequency** | Every N hours, days, weeks or months. |
+| **On** | The days of the week, for a weekly schedule. |
+| **At** | The time of day. |
 
-## The next run
+Times use your browser's time zone, shown on the page.
 
-Each schedule shows its computed **next run** time. A schedule can also run with a
-chosen [environment](/environments-and-secrets), and single-test schedules expand
-[scenario-table](/scenario-tables) rows just like a manual run.
+You can also add a schedule while creating a Playbook, in **Additional Settings → Schedule Playbook**.
 
-## Outcomes
+## The Calendar
 
-A scheduled run reports a real outcome: it is marked **FAILED** (with a message) when
-a test fails or your monthly run quota is exhausted, rather than always reporting
-success. Each scheduled run produces a suite run you can open like any other — see
-[Suites & suite runs](/suites-and-runs).
+The Calendar shows scheduled runs in a **Day** or **Week** view, or as a list. The list shows each Playbook, its frequency, and its **Next Scheduled Run**. Search with **Search schedules...**, and pause, resume or delete schedules from there. A paused schedule shows "This schedule is currently paused".
+
+Scheduled runs use normal mode, not [Fast Mode](/fast-re-runs#fast-mode).
+
+## When a run cannot start
+
+If this month's test runs are used up, scheduled tests are not run and show **Not run: plan limit**. Runs reset on the 1st of the month. See [Plans](/plans-and-trial).
+
+## Plans
+
+| Plan | Schedules |
+| --- | --- |
+| Free trial | Not included |
+| Starter | Once a day |
+| Growth and Enterprise | Any frequency |
 
 <Tip>
-  Combine a schedule with [notifications](/notifications) to get a Slack, email, or
-  webhook summary each time the suite runs.
+  Combine a schedule with [notifications](/notifications) to get results in Slack or by email every time the Playbook runs.
 </Tip>
-
-{/* rev 2026-10-10 */}

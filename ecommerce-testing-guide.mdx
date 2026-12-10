@@ -3,47 +3,40 @@ title: "E-commerce Testing Guide"
 description: "Practical, reliable example tests for the journeys that matter most in a store"
 ---
 
-This guide collects realistic example tests for the flows that earn (or lose) money
-in an online store. Each is written the way a careful tester would — one action or
-check per step, exact texts quoted, and no mid-test URL navigation.
+This guide collects realistic example tests for the flows that earn (or lose) money in an online store. Each is written the way a careful tester would: clear actions, exact texts quoted, and a Verify step at each checkpoint.
 
 <Tip>
-  These are starting points. Replace the quoted labels with your store's exact button
-  and heading text. Many of these flows also exist as ready-made
-  [templates](/test-templates).
+  These are starting points. Replace the quoted labels with your store's exact button and heading text, or ask the [Assistant](/assistant) to adapt them to your store.
 </Tip>
 
 ## Writing tips that make tests reliable
 
 <CardGroup cols={2}>
-  <Card title="One action or check per step" icon="list-check">
-    Don't combine a click and an assertion in one line. Keep
-    [Verify/Check](/verify-vs-check) steps separate from actions.
+  <Card title="Verify only looks" icon="list-check">
+    Put clicks and scrolls in their own steps, then Verify. One Verify can check several things. See [Verify steps and checks](/verify-vs-check).
   </Card>
   <Card title="Quote exact texts" icon="quote-left">
-    Put button and label text in quotes — `Click 'Add to cart'` — so the agent targets
-    the right element.
+    Put button and label text in quotes, such as `Click "Add to cart"`, so the agent targets the right element.
   </Card>
-  <Card title="Add scroll steps" icon="arrows-up-down">
-    The agent sees what a shopper sees. Scroll to off-screen content before acting on it.
+  <Card title="Start on the right page" icon="link">
+    Set the start page with the test's URL, and move around by clicking, as a shopper would.
   </Card>
-  <Card title="Don't navigate by URL mid-test" icon="link-slash">
-    Set the start URL on the test; move around by clicking links, not "go to URL" steps.
+  <Card title="Never pay on production" icon="credit-card">
+    Stop checkout before payment, and use test accounts and test data.
   </Card>
 </CardGroup>
 
-## Price consistency: listing → product → cart
+## Price consistency: listing, product page, cart
 
-Catch a price that changes between pages using a [runtime variable](/variables):
+Catch a price that changes between pages by capturing it with an [Extract](/variables) step. In the editor, insert the captured value with the `{` picker; it is shown below in its text form.
 
 ```text
-Open a product collection page
-Remember the price of the first product as {listing_price}
-Open that product's page
-Verify the product page price equals {listing_price}
-Select any required variant and click 'Add to cart'
+Extract {"listing_price":"the price of the first product in the list"}
+Click the first product
+Verify the product page price equals {{{ retrieve_from_memory("listing_price") }}}
+Select any required options and click "Add to cart"
 Open the cart
-Verify the cart line price equals {listing_price}
+Verify the cart line price equals {{{ retrieve_from_memory("listing_price") }}}
 ```
 
 ## Cart quantity and totals
@@ -52,81 +45,77 @@ Verify the cart line price equals {listing_price}
 Add a product to the cart
 Open the cart
 Increase the quantity of the cart line to 2
-Verify the line quantity shows 2
-Verify the line total updates to reflect 2 units
+Verify the line quantity shows 2 and the line total reflects 2 units
 Remove the product from the cart
 Verify the cart is empty or the item is no longer listed
 ```
 
-## Coupon / discount code
+## Coupon or discount code
+
+Keep the code in your [environment](/environments-and-secrets) as a variable, so it can differ between staging and production, and insert it with the `{` picker.
 
 ```text
 Add a product to the cart
 Open the cart
-Remember the order total as {total_before}
-Enter a discount code and apply it
-Verify a discount line appears
-Check that the order total is lower than {total_before}
+Extract {"total_before":"the order total"}
+Enter the discount code in the discount field and apply it
+Verify a discount line appears and the order total is lower than {{{ retrieve_from_memory("total_before") }}}
 ```
+
+To try many codes, put them in a [Data Set](/scenario-tables) and use `[data: coupon_code]` in the step.
 
 ## Checkout up to payment (never pay)
 
 <Warning>
-  Stop before submitting payment. Never enter real card details or place a real order
-  on a production store.
+  Stop before submitting payment. Never enter real card details or place a real order on a production store.
 </Warning>
 
 ```text
 Add a product to the cart
-Open the cart and click 'Checkout'
+Open the cart and click "Checkout"
 Fill in the contact email with a test email address
 Fill in the shipping address with test details
 Continue to the shipping method step
-Select a shipping method if one is required
+If a shipping method must be chosen, select the first one
 Continue to the payment step
 Verify the payment step is shown
-Stop here and do not submit any payment
 ```
 
 ## Search
 
 ```text
 Click the search box
-Type 't-shirt' into the search box and submit
-Verify a search results page is shown
-Verify at least one product result is displayed
-Verify the results look relevant to 't-shirt'
+Type "t-shirt" into the search box and press Enter
+Verify a search results page is shown with at least one product that looks relevant to "t-shirt"
 ```
 
 ## Filters and sorting
 
 ```text
 Open a product collection page
-Verify multiple products are listed
 Apply a price-range filter
-Verify the product list updates to reflect the filter
-Change the sort order to 'Price: low to high'
+Verify the product list has updated to reflect the filter
+Change the sort order to "Price: low to high"
 Verify the first product is no more expensive than the last
 ```
 
 ## Mobile viewport
 
-Set the test's viewport to a phone size (for example 390×844), then:
+Turn on the **Mobile** viewport in the test's settings (the default is 390×844, or choose an iPhone, Galaxy or Pixel preset), then:
 
 ```text
-Verify the homepage loads on a mobile screen
+Verify the homepage has loaded
 Open the mobile navigation menu (hamburger icon)
-Verify the navigation links are visible
-Navigate to a product collection by clicking a category
-Open a product and select any required variant
-Click 'Add to cart'
-Verify the cart count increases
+Click a product category
+Open a product and select any required options
+Click "Add to cart"
+Verify the cart count has increased
 ```
 
-<Note>
-  Run any of these across many data variants — coupons, search terms, countries —
-  with [scenario tables](/scenario-tables), and schedule them to run automatically
-  with [scheduling](/scheduling).
-</Note>
+## Account emails
 
-{/* rev 2026-10-10 */}
+Use [email steps](/email-testing) to test the account journeys that go through email, such as sign-up confirmation and password reset.
+
+<Note>
+  Run any of these across many data variants with [Data Sets](/scenario-tables), group them into a [Playbook](/playbooks), and [schedule](/scheduling) it to run automatically.
+</Note>

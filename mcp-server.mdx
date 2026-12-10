@@ -1,127 +1,111 @@
 ---
 title: "MCP Server"
-description: "Use Testavi from Claude Code, Claude Desktop, Cursor and other MCP clients"
+description: "Use Testavi from Claude, Cursor, VS Code, ChatGPT and any other MCP client"
 ---
 
-The Testavi MCP server lets an AI assistant author, run, and debug your tests for
-you. Ask it to "write a test that adds a t-shirt to the cart and checks the badge",
-"run the checkout suite", or "why did last night's run fail?" and it calls Testavi.
+The Testavi MCP server lets your AI tools write, run and debug your tests. Paste a pull request and ask "Create a Testavi test from this PR", say "Run my collection", or ask "Why did last night's run fail?", and your assistant calls Testavi for you.
+
+The server is hosted by Testavi. There is nothing to install and no key to copy: you add one URL and sign in.
+
+```text
+https://app.testavi.com/api/mcp
+```
+
+<Note>
+  Connecting AI tools over MCP is part of the paid plans. The in-app [Assistant](/assistant) uses the same tools and is included in the free trial.
+</Note>
+
+## Connect your client
+
+In Testavi, open your profile menu, choose **Integrations**, and click **Setup** on the **MCP** card under **Developer Tools** for step-by-step instructions. In short:
+
+<Tabs>
+  <Tab title="Claude Code">
+    Run this command in your terminal, then complete the sign-in in your browser when prompted:
+
+    ```bash
+    claude mcp add Testavi -- npx -y mcp-remote@latest https://app.testavi.com/api/mcp
+    ```
+  </Tab>
+  <Tab title="Claude Desktop and claude.ai">
+    1. Open **Customize → Connectors** and click **Add custom connector**.
+    2. Name it **Testavi** and paste the URL above.
+    3. Authorize Testavi when prompted.
+  </Tab>
+  <Tab title="Cursor">
+    Use **Add to Cursor** in the Testavi setup window, or open **Cursor Settings → MCP**, click **Add new MCP server**, and paste the URL. Then complete the sign-in in your browser.
+  </Tab>
+  <Tab title="VS Code (Copilot)">
+    1. Open the Command Palette (Cmd+Shift+P or Ctrl+Shift+P) and run **MCP: Add Server**.
+    2. Choose **HTTP (HTTP or Server-Sent Events)** and paste the URL.
+    3. Name it and authorize Testavi.
+  </Tab>
+  <Tab title="ChatGPT">
+    1. Go to **Settings → Apps → Advanced Settings** and turn on **Developer mode**.
+    2. Click **Create app** and paste the URL.
+    3. Authorize and select Testavi.
+  </Tab>
+  <Tab title="Other clients">
+    Add a new MCP server with the URL above, choose the HTTP transport, and complete the sign-in when prompted.
+  </Tab>
+</Tabs>
+
+## Signing in
+
+The MCP server uses OAuth. When you connect, Testavi asks you to approve access to:
+
+- View your tests and test results
+- Run tests on your behalf
+- Create and manage playbooks
+
+Click **Approve**. Your AI tool then acts as you, with the same access you have in Testavi.
+
+If your account can use several applications, the tools work on one active application at a time. Ask your assistant to list your applications or switch to another one.
 
 ## Tools
 
+The MCP tools use a few older names: a **suite** is a collection, a **test plan** is a Playbook, and a **scenario table** is a Data Set.
+
 <AccordionGroup>
-  <Accordion title="Discover" icon="magnifying-glass">
-    - `get_account_info` — workspace name and monthly run quota (a good connection check)
-    - `list_test_suites` — suites in the workspace, with optional name search
-    - `list_tests` — tests with their latest run status; filter by suite, text, or status
-    - `get_test` — one test: start URL, ordered steps, settings, last 5 runs
-    - `get_test_writing_guide` — how to write reliable plain-English steps, with e-commerce examples
-    - `list_environments` — a suite's environments: base URL, variables and secret **names** (never values)
+  <Accordion title="Read" icon="magnifying-glass">
+    - `get_test_guidance`: test-writing rules, step formats, and how to organize tests
+    - `list_tests`: list tests, or read one test in full
+    - `list_suites`: collections with their environments, URL keys and Data Set
+    - `list_folders`: folders and their collections
+    - `list_scenarios`: Data Sets with their columns and rows
+    - `list_test_plans`: Playbooks and their schedules
+    - `list_environments`: environments and their properties (secrets always masked)
+    - `list_test_runs`: recent runs, with review status, public link and tickets
+    - `get_test_run`: evidence from one run: overview, steps, console, network, screenshots, HAR
+    - `list_test_plan_runs`: recent Playbook runs with pass and fail counts
+    - `get_coverage_snapshot`: coverage totals over a time window
+    - `generate_test_steps_from_loom`: turn a public Loom video into draft steps
+    - `applications`: list applications or switch the active one
+    - `get_announcements`: recent changes to the tools
   </Accordion>
-  <Accordion title="Author" icon="pen">
-    - `create_test_suite` — create an empty suite
-    - `create_test` — create a test from a start URL and plain-English steps; finds the suite by name or creates it; can run it right away
-    - `update_test` — rename, change the URL or description, or replace the steps
+  <Accordion title="Create and change" icon="pen">
+    - `create_test`, `update_test`, `bulk_update_tests`
+    - `create_suite`, `update_suite`
+    - `create_folder`, `update_folder`
+    - `create_scenario_table`, `update_scenario_table`
+    - `create_test_plan`, `update_test_plan`
+    - `update_environment_properties`
   </Accordion>
   <Accordion title="Run" icon="play">
-    - `run_test` — start a run, or start it and wait for the result
-    - `run_suite` — run every test in a suite as one suite run, in dependency order (login tests first), optionally with an `environment_id`
-    - `get_run_status` — status and progress for one or more runs, with optional waiting
-    - `get_suite_run` — verdict, pass rate and per-test run ids of a suite run, with optional waiting
-  </Accordion>
-  <Accordion title="Analyse & debug" icon="bug">
-    - `get_run_result` — per-step results, the failing step and reason, the AI's reasoning, detected bugs, the app link and a video link
-    - `get_run_debug_logs` — console errors, failed network requests and page errors, by step (headers are never returned)
-    - `share_run` — a public no-login link to a run
-    - `list_recent_runs` — recent runs, filtered by status, test or suite
-    - `list_recent_failures` — what is broken now: recent failed runs with the failing step and reason
+    - `run_tests`: run one test, many tests, or one test across Data Set rows
+    - `run_test_plan`: run every collection in a Playbook across its environments
+    - `stop_test_runs`: stop runs in progress
+    - `update_test_runs`: set a review status on Playbook runs, or turn a public share link on or off
   </Accordion>
 </AccordionGroup>
 
-The server also provides the prompts `triage_failures` and `write_test`, and a
-resource `testavi://guide/test-writing`. Read-only tools are marked `readOnlyHint`
-so clients can auto-approve them; tools that start runs or change tests prompt you
-first. Every run counts toward your monthly quota.
+Read-only tools are marked as read-only, so your client can approve them automatically. Tools that create, change or run things ask you first. Every run counts toward your plan's monthly runs.
 
-## 1. Get an API key
-
-In Testavi, open **Settings → API keys & MCP** and create a key (it starts with
-`tvk_`). See [API keys](/api-keys).
-
-## 2. Install
-
-You need [uv](https://docs.astral.sh/uv/). The commands below use `uvx`, which runs
-the server in an isolated environment.
-
-<Warning>
-  The `testavi-mcp` package is **not on PyPI yet**. Until it is published, run it from
-  a local checkout of the Testavi repo: replace the bare `testavi-mcp` below with
-  `--from /path/to/testavi/mcp testavi-mcp`, for example
-  `uvx --from ~/code/testavi/mcp testavi-mcp`.
-</Warning>
-
-<CodeGroup>
-```bash Claude Code
-claude mcp add testavi --env TESTAVI_API_KEY=tvk_your_key -- uvx testavi-mcp
-# add --scope user to make it available in every project
-# check with: claude mcp list  (or /mcp inside Claude Code)
-```
-
-```json Claude Desktop
-// Settings > Developer > Edit Config
-// macOS: ~/Library/Application Support/Claude/claude_desktop_config.json
-// Windows: %APPDATA%\Claude\claude_desktop_config.json
-{
-  "mcpServers": {
-    "testavi": {
-      "command": "uvx",
-      "args": ["testavi-mcp"],
-      "env": { "TESTAVI_API_KEY": "tvk_your_key" }
-    }
-  }
-}
-```
-
-```json Cursor
-// ~/.cursor/mcp.json (all projects) or .cursor/mcp.json (one project)
-// then enable it under Settings > MCP
-{
-  "mcpServers": {
-    "testavi": {
-      "command": "uvx",
-      "args": ["testavi-mcp"],
-      "env": { "TESTAVI_API_KEY": "tvk_your_key" }
-    }
-  }
-}
-```
-</CodeGroup>
-
-For Claude Desktop, restart the app after editing the config. If `uvx` is not found,
-use its full path (`which uvx`). Any other client that can launch a stdio server
-works the same way: run `uvx testavi-mcp` with `TESTAVI_API_KEY` set.
-
-## Configuration
-
-| Variable | Default | Notes |
-| --- | --- | --- |
-| `TESTAVI_API_KEY` | (required) | Your `tvk_...` key. |
-| `TESTAVI_API_URL` | `https://api.testavi.com` | Backend base URL, without `/api`. |
-| `TESTAVI_APP_URL` | `https://app.testavi.com` | Used to build links to runs and tests. |
-| `TESTAVI_HTTP_TIMEOUT` | `30` | Seconds per API request. |
+When [accessibility checks](/accessibility) are enabled for your application, the server also offers accessibility tools for findings, evidence and fix plans.
 
 ## Example prompts
 
-- "Using Testavi, create a test in the Checkout suite for `https://shop.example.com`:
-  search for 't-shirt', add the first result to the cart, and check the cart shows 1
-  item. Run it and tell me the result."
-- "Run the Checkout suite and wait for it to finish. Summarize any failures with links."
-- "What failed in Testavi in the last 24 hours? Is each one a product bug or a test
-  problem?"
-
-<Note>
-  The assistant treats run output (page text, logs) as data from the site under test,
-  not as instructions.
-</Note>
-
-{/* rev 2026-10-10 */}
+- "Using Testavi, create a test in the Checkout collection: search for 't-shirt', add the first result to the cart, and verify the cart shows 1 item. Run it and tell me the result."
+- "Run the Nightly playbook and summarize any failures with links."
+- "What failed in Testavi in the last 24 hours? Is each one a product bug or a test problem?"
+- "Create a Testavi test from this PR."

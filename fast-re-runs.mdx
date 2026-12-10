@@ -1,54 +1,38 @@
 ---
 title: "Fast Re-runs"
-description: "How replay makes repeat runs faster and self-healing, and how to get the most from it"
+description: "Make repeat runs faster by reusing steps that passed, and how Fast Mode speeds up runs"
 ---
 
-The first time a test runs, Testavi works out each step live. On later runs it
-**replays** the steps that already passed, which makes repeat runs much faster and
-cheaper.
+The first time a test runs, the agent works out every step live by looking at the page. With caching turned on, later runs reuse what worked last time, which makes repeat runs much faster.
 
-## How replay works
+## Turn on caching
+
+Open the test and tick **Cached** in its settings: "Enable this to cache the test results for faster subsequent runs."
+
+## How it works
 
 <Steps>
-  <Step title="Passed steps are recorded">
-    When a step passes, Testavi records the resolved action together with a robust
-    way to find the element again.
+  <Step title="Steps that pass are recorded">
+    When a cached test passes, Testavi records what it did on each step: the element, the action and the value.
   </Step>
-  <Step title="They are replayed deterministically">
-    On the next run, a replayed step executes directly, skipping the planning the
-    first run needed. A replayed step shows a **Replayed** badge in the timeline.
+  <Step title="The next run replays them">
+    On the next run, Testavi checks that the page looks the same as last time and, if it does, repeats the recorded action straight away instead of working the step out again. Replayed steps show a lightning icon with the tooltip **This step was cached**, and the run shows a **Cached Run** badge.
   </Step>
-  <Step title="Steps self-heal on a miss">
-    If the page has changed and a replayed step no longer matches, Testavi falls back
-    to working it out live again and re-records it — so a replay heals itself instead
-    of failing.
+  <Step title="Changes are handled live">
+    If the page looks different, the step is worked out live, just like a first run. From that point the rest of the run also runs live, and the new run is recorded for next time.
   </Step>
 </Steps>
 
-Changing a step's text invalidates its recording automatically, so edits always take
-effect.
+Testavi only replays from the most recent passing run with the same settings and viewport. Steps that failed last time are never replayed, and editing a step's text means it runs live next time, so your changes always take effect.
 
-## Verify steps are always fresh
+## Verify steps are checked every time
 
-Replayed **action** steps are executed deterministically, but **Verify** steps are
-always re-evaluated on every run. That means a replay still proves the important
-things are true.
+Replayed actions skip the planning, but **Verify** steps still look at the page on every run. That means a cached run still proves the important things are true.
 
 <Warning>
-  A test made only of clicks, with no **Verify** step, re-checks nothing on a replay.
-  **End every test with a Verify step** so a fast re-run still asserts something
-  meaningful.
+  A test made only of actions, with no Verify step, checks nothing on a cached run. **End every test with a Verify step.**
 </Warning>
 
-## Environment issues, not false failures
+## Fast Mode
 
-If a replay hits a blocking page — a **403, 429, Cloudflare bot-check, or captcha** —
-Testavi reports it as an [environment issue](/run-results), not a product bug. A
-transient block does not get logged as a regression in your store.
-
-<Tip>
-  Re-running only the failed tests or [scenario rows](/scenario-tables) is the fastest
-  way to confirm a fix, because the passing steps around them replay.
-</Tip>
-
-{/* rev 2026-10-10 */}
+**Fast Mode** is a separate, faster way for the agent to plan each step. When it is enabled for your account, the run window shows **Run in Fast Mode** next to **Start Run**, and runs that used it show a **Fast Mode** badge. Scheduled runs always use normal mode.

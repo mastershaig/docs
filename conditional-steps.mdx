@@ -1,52 +1,30 @@
 ---
 title: "Conditional Steps"
-description: "Handle optional elements with 'If … otherwise skip' steps"
+description: "Handle optional elements by starting a step with a condition"
 ---
 
-Real storefronts show things that are not always there: cookie banners, newsletter
-popups, a one-time consent dialog. A conditional step lets a test handle these
-without failing when they are absent.
+Real sites show things that are not always there: cookie banners, newsletter pop-ups, a one-time welcome dialog. A conditional step lets a test handle these without failing when they are absent.
 
-## Syntax
+## How to write one
 
-Start the step with **If**, describe the condition, then the action to take:
+Start the step with the condition, then say what to do:
 
 ```text
-If a cookie banner is displayed, close it, otherwise skip
+If a cookie banner is displayed, click "Accept"
+If a newsletter popup appears, close it
+If a "Select your country" dialog is shown, choose United States
 ```
 
-Testavi checks the condition cheaply. If the described element **is not present**,
-the step is a clean **SKIP** — it never fails the run. If the element is present,
-the action runs.
+The agent checks the condition first. If it holds, the action runs. If it does not hold, the step is skipped and the test carries on. A skipped conditional step does not fail the run.
+
+## Overlays that block a click
+
+If a pop-up or overlay covers the element a step needs, the agent can clear it out of the way as part of that step. Add a conditional step for overlays that appear at a known point in your flow, so the test handles them the same way every time.
 
 <Tip>
-  The step editor tags these steps with an **If / skip** badge so you can spot
-  conditional logic at a glance.
+  For a banner you always want to dismiss the same way, a [JavaScript step](/javascript-actions) that clicks its button by id is fast and exact.
 </Tip>
 
-## Examples
-
-```text
-If a newsletter popup appears, dismiss it, otherwise skip
-If a "Select your country" dialog is shown, choose United States, otherwise skip
-If an age-verification prompt appears, confirm you are over 18, otherwise skip
-```
-
-An `If …` step without an explicit "otherwise skip" is still treated as optional —
-an absent element is a skip, not a failure.
-
-## Overlays are already handled for you
-
-You usually do **not** need a conditional step for common cookie or consent banners
-and newsletter modals. Testavi automatically dismisses the most common ones before
-each action, and before every **Verify** step, so they do not steal the agent's
-target or turn into false findings. Reach for a conditional step when an overlay or
-optional element is specific to your store and not caught automatically.
-
 <Warning>
-  Conditional steps are for **optional** elements. Do not use them to hide a real
-  requirement — if an element must appear, assert it with a plain `Verify` step so
-  a missing element fails the test.
+  Conditional steps are for **optional** elements. If an element must appear, check it with a [Verify step](/verify-vs-check) so a missing element fails the test.
 </Warning>
-
-{/* rev 2026-10-10 */}

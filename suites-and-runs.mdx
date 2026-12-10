@@ -1,52 +1,65 @@
 ---
-title: "Suites & Suite Runs"
-description: "Group tests into a suite, run them together, and read the suite report"
+title: "Collections & Runs"
+description: "Organize tests into folders and collections, run them together, and control the order they run in"
 ---
 
-A **test suite** groups related tests. Running a suite executes all of its tests as
-one **suite run** and rolls the results up into a single report.
+## How tests are organized
 
-## Run a suite
+Your tests live in the **Test Catalog** in the sidebar, in three levels:
 
-From a suite's detail page, click **Run suite**. Testavi executes the tests as one
-suite run. Tests that save or reuse login state are ordered so that **login tests
-run first**, and a test that `depends_on` another runs after it — so the login state
-exists before the tests that need it.
+| Level | What it is | Typical size |
+| --- | --- | --- |
+| **Folder** | A product area, such as "Storefront". Folders do not nest. | 5 to 15 collections |
+| **Collection** | One feature or flow, such as "Checkout". Tests that share a Data Set, a login, a run order, or an environment restriction belong in the same collection. | Up to about 20 tests |
+| **Test** | One intent, such as "User can apply a discount code". | 5 to 15 steps |
 
-You can pick which [environment](/environments-and-secrets) to run the suite with.
-
-## The suite report
-
-The suite run report shows:
-
-- The overall **verdict** and **pass rate**.
-- **Per-test results** — each test's status, with a link to its full run.
-- A **Re-run failed** button.
-
-While a suite run is in progress, the report keeps updating until every test is
-done.
-
-## Re-run failed
-
-After a suite run, **Re-run failed** runs only the tests (and, for a
-[scenario table](/scenario-tables), only the rows) that failed — a fast way to
-confirm a fix without re-running everything. The re-run inherits the environment of
-the original suite run.
-
-## Cancel a run
-
-You can **cancel** a run that is in progress. The run is marked stopped and its
-background task is revoked. Steps that had not run yet are shown as skipped.
+The Test Catalog also has **All Collections**, **Drafts** for tests that are still in progress, and **No Folder** for collections you have not filed yet.
 
 <Tip>
-  You can also trigger and read suite runs programmatically through the
-  [MCP server](/mcp-server) or the REST API.
+  Give every collection a short description of what it covers and what its tests assume, such as a test account or seeded data. The Assistant reads it before adding tests.
 </Tip>
 
-## How re-runs stay fast
+A collection's page has three tabs: **All Tests**, **Runs**, and **Dependencies**.
 
-On a re-run, steps that passed before are replayed deterministically and self-heal
-if the page has changed; only **Verify** steps are re-evaluated fresh. This makes
-repeat runs much faster and cheaper. See [Fast re-runs](/fast-re-runs).
+## Run a collection
 
-{/* rev 2026-10-10 */}
+Open a collection and click **Run Entire Collection**, or use **Run Collection** from the list of collections. You can also select several collections and run them together.
+
+The run window walks you through:
+
+1. **Choose Environments**: run against one or more [environments](/environments-and-secrets).
+2. **Choose Scenarios**: when the collection has a [Data Set](/scenario-tables), pick which rows to run.
+3. **Choose Browser**: Chrome, Safari, Microsoft Edge or Firefox, and the desktop or mobile viewport for tests set up for both.
+4. **Run Summary**: check what will run, then click **Start Run**.
+
+To run a single test, use **Run Test** on its row, or **Save and Run** in the editor.
+
+## Follow the run
+
+While a collection run is in progress, its panel updates live. Each test shows its status: **Queued**, **Starting**, **Passed**, **Failed**, **Error**, **Stopped**, or **Not Run**. Open any test to see its full [run results](/run-results). The panel also shows the run's **Pass Rate**.
+
+## Stop a run
+
+Use **Stop test** for a single test, **Stop queued test** for one that has not started, or **Stop All Runs** to stop every running test in the collection. Stopped runs show as **Stopped**.
+
+## Dependencies
+
+On a collection's **Dependencies** tab you set the order its tests run in:
+
+- **Parent and child**: a child test runs after its parent. Use it for a login test that other tests reuse, or a test that creates data another test needs.
+- **Teardown**: a cleanup test that runs after the test it tears down, for example to delete the account a test created.
+
+Things to know:
+
+- Dependencies set the **order** only. Every test starts in a fresh browser with no cookies, storage or tabs from its parent.
+- Values a parent captures with an [Extract](/variables) step are available to its children.
+- A child does not inherit the parent's session. To start signed in, use [saved login state](/login-state).
+- A teardown should not rely on values extracted by the test it tears down, because that test may fail before it extracts them.
+
+## Run groups of collections automatically
+
+To run several collections together across environments, on demand, on a schedule, or from CI, create a [Playbook](/playbooks).
+
+<Tip>
+  You can also run tests and collections from your AI tools with the [MCP server](/mcp-server).
+</Tip>

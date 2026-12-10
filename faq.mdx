@@ -2,85 +2,79 @@
 title: "FAQs"
 ---
 
-## How do you handle auth states?
+## How do I get started?
 
-Check out [**this page**](#), where we lead you through this. Essentially, we save cookies, local storage, and session storage states from Login Tests. Users can load them into relevant tests that require authentication by doing “Start from logged in state”.
+Enter your website on testavi.com and start the 7-day free trial. The Assistant writes and runs your first tests for you within minutes. See [Free trial and plans](/plans-and-trial).
+
+## How do you handle login?
+
+Testavi saves the cookies and storage from a login test's run. Other tests load that saved session and start already signed in. Turn on **Save this session** in the login test and **Use a saved session** in the others. See [Saved login state](/login-state).
+
+## How do you ensure test reliability?
+
+Testavi does not rely on XPaths or selectors. In each run, the agent looks at the page and finds what it needs the way a person does. A redesign or a code refactor does not break your tests; they only fail when what a user sees or can do has changed.
+
+Turn on [caching](/fast-re-runs) to make repeat runs faster, and end every test with a [Verify step](/verify-vs-check).
 
 ## How can I debug tests?
 
 The [run page](/run-results) is built for this:
 
-- **"What went wrong"**: a plain-English analysis that classifies the failure as a
-  product bug, a test issue, or an environment issue, with expected vs. actual.
-- **Step timeline + video**: click a step to seek the video; see before/after
-  screenshots for the failed step.
-- **Console & network tabs**: browser logs for the run, with filters.
-- **Share links**: a public, no-login link to a run for Slack, Jira, or a PR.
+- **Why it failed**: a plain-English explanation of the failure, with a link to the failing step.
+- **Steps**: every step with what the agent did and before, verification and after screenshots.
+- **Video** of the whole run, which you can download.
+- **Console and Network** logs, with filters and a HAR download.
+- **Share** a public link to the run, or create a ticket in Jira, Linear, Azure DevOps or ClickUp.
+
+You can also ask the [Assistant](/assistant) why a run failed.
 
 ## How can I edit tests?
 
-Modify natural language instructions in seconds.
+Change the plain-English steps in the editor and save. Every save is kept in the test's version history, so you can see what changed and restore an earlier version.
 
-## How do you ensure test reliability?
+## Can I add code-based actions?
 
-Testavi does not rely on XPaths or Selectors to run tests. Each test run is an AI run—the agent dynamically looks at the page and browses, just like human users do.
+Yes. [JavaScript steps](/javascript-actions) run your own code on the page, and [API call steps](/api-calls) call your backend directly, for example to create test data or fetch a token.
 
-Tests only fail if your User Story or Functionality changes—tests are independent of code changes.
+## Do you support mobile testing?
 
-## Can I add any code based actions?
+Yes, both kinds:
 
-Yes, we support Javascript injection within tests. Call REST endpoints, APIs, or any other custom functionality you want.
+- **Mobile web**: run any web test on a mobile viewport, with presets for popular iPhone, Galaxy and Pixel models.
+- **Native iOS and Android apps**: test native apps in plain English on the Enterprise plan. See [Native mobile app testing](/native-mobile-testing).
 
-## Mobile Testing?
+## Can I test sign-up and password reset emails?
 
-We support mobile web view testing, not Native App Testing at the moment, but it is in our roadmap for next year :)
+Yes. [Email steps](/email-testing) give each test a real inbox, so it can receive the email, open it, and click the link.
 
-## Security? Do you require access to my code base?
+## Do you need access to my codebase?
 
-We require zero access to your codebase & only testing deployed URLs. All our software is hosted in secure cloud environment, and tests are run in a secure cloud environment
+No. Testavi tests your deployed website or app. Code access is optional: if you connect GitHub, [PR Tester](/github-and-ci#pr-tester) can read your pull requests to decide what to test.
 
-## How do you handle On-premise website testing?
+## Where do tests run?
 
-We currently don't offer an on-prem solution. All our tests are running in the cloud. However, if you have any environments hosted internally, behind a firewall, or in VPN, you can give us a client cert or whitelist our IP to allow us to access your application.
-
-## How do you run tests?
-
-We run tests on our deployed cloud instance against the test URL you specify. It work on any deployed URLs — including Ephemeral URLs generated in your CI.
+In Testavi's cloud, against the URLs you set in your [environments](/environments-and-secrets): production, staging, or preview deployments. With the [Vercel integration](/github-and-ci#vercel), pull request tests use each PR's preview deployment.
 
 ## Can I run the same test with different data?
 
-Yes — use a [scenario table](/scenario-tables). Write the test once with `{{column}}`
-placeholders, add a row per data variant (coupon codes, search terms, countries), and
-run them all as a matrix. You can run all rows, selected rows, or just re-run the
-failed ones.
+Yes. Add a [Data Set](/scenario-tables) with a row per case, connect it to the collection, and insert its values into your steps with `[`. The test runs once for each row.
 
-## Can I test my store in other languages or currencies?
+## Can I test my site in other countries and languages?
 
-Yes. Set a [locale, timezone, and geolocation](/language-locale-testing) per test,
-environment, or scenario row, and assert on the result — "Verify the page is in
-German", "Verify prices are shown in EUR", or check for untranslated English text.
+Yes. Choose a [Test Run Location](/language-locale-testing) and the test connects from that region with the local language, time zone and location.
 
 ## How do environments and secrets work?
 
-Each suite can have several [environments](/environments-and-secrets) (Production,
-Staging, …) with a base URL, variables, and secrets. Secrets are encrypted at rest,
-masked in evidence, and the API only ever returns secret names — never values.
+Each [environment](/environments-and-secrets) (Production, Staging, and so on) has its own URLs, variables, encrypted variables and headers. The same tests run against any environment. Encrypted variables stay masked in steps, results and logs.
 
 ## Can I schedule tests and get notified?
 
-Yes. [Schedule](/scheduling) a suite on an interval, at a time of day (with
-timezone), or on a cron expression. Get one summary per suite run via
-[Slack, email, or a webhook](/notifications).
+Yes. Group collections into a [Playbook](/playbooks), [schedule](/scheduling) it from the Calendar, and get results in [Slack or by email](/notifications).
 
-## Why are re-runs so fast?
+## Can I check accessibility?
 
-On a re-run, steps that passed before are replayed deterministically and self-heal if
-the page changed; only **Verify** steps are re-evaluated fresh. See
-[Fast re-runs](/fast-re-runs). Tip: end every test with a Verify step.
+Yes. When [accessibility checks](/accessibility) are enabled for your application, Testavi checks the pages your tests visit against WCAG 2.2 A and AA.
 
-## Can I use Testavi from an AI assistant or scripts?
+## Can I use Testavi from an AI assistant?
 
-Yes. Create an [API key](/api-keys) and use the [MCP server](/mcp-server) from Claude
-Code, Claude Desktop, or Cursor to author, run, and debug tests.
-
-{/* rev 2026-10-10 */}
+Yes. Connect the [MCP server](/mcp-server) to Claude, Cursor, VS Code, ChatGPT or any MCP client to write, run and debug tests from there.

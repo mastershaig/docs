@@ -1,0 +1,40 @@
+---
+title: "Saved Login State"
+description: "Log in once and let other tests start already signed in"
+---
+
+Most tests of a signed-in area do not need to test the login form itself. With saved login state, one test logs in and saves its session, and the other tests start where it ended.
+
+Testavi saves the browser's cookies and storage from the login test's run and loads them into the tests that reuse it.
+
+## Set it up
+
+<Steps>
+  <Step title="Save the session in your login test">
+    Open the login test, go to **Login State & Browser Cookies**, and turn on **Save this session**. Other tests can now start where this one ends.
+  </Step>
+  <Step title="Use the session in other tests">
+    In each test that should start signed in, turn on **Use a saved session**, pick the **Login test**, and choose which of its runs to use: **Most recent run**, or **Inherit from test run**.
+  </Step>
+  <Step title="Run them together">
+    Make the login test a parent of the others on the collection's **Dependencies** tab, so it runs first. See [dependencies](/suites-and-runs#dependencies).
+  </Step>
+</Steps>
+
+The section shows a badge for each test: **Saves session**, **Uses saved session**, **Uses and saves sessions**, or **None**.
+
+<Tip>
+  One login test per collection is usually enough. Every test still starts in a fresh browser; it is the saved session that signs it in.
+</Tip>
+
+## Keep credentials safe
+
+Store the login password as an **Encrypted Variable** in your [environment](/environments-and-secrets) and insert it into the login step from the `{` picker. It stays masked in steps, results and logs.
+
+## Plans
+
+Saved logins and secrets are included in the free trial, Growth and Enterprise. They are not part of Starter. See [Plans](/plans-and-trial).
+
+## Native apps
+
+For iOS and Android tests, the same section is called **Device State**, with **Save this device state** and **Use a saved device state**.

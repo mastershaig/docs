@@ -1,0 +1,66 @@
+---
+title: "Email Steps"
+description: "Test sign-up confirmations, password resets, and other emails with a Testavi inbox"
+---
+
+Many journeys continue in an email: confirming a new account, resetting a password, or receiving a one-time code. Testavi gives each test a real inbox, so the test can receive the email, open it, and carry on from its link or code.
+
+## Set up an inbox
+
+Type `@` in a step (or choose **Email** from the shortcuts menu), then choose an inbox type:
+
+<CardGroup cols={2}>
+  <Card title="Quick Inbox" icon="bolt">
+    Testavi creates a temporary inbox for this test, with a new random address.
+  </Card>
+  <Card title="Custom Inbox" icon="at">
+    Create or reuse your own inbox address, for example when your app needs the same account every run.
+  </Card>
+</CardGroup>
+
+Inbox addresses end in `@mail.testavi.com`. The first email step in a test must set up the inbox.
+
+## Email actions
+
+After the inbox is set up, the email menu offers:
+
+| Action | What it does |
+| --- | --- |
+| **Insert current email inbox address** | Puts the inbox address into a step, for example to type it into a sign-up form. |
+| **Open Inbox** | Opens the inbox in a browser tab. |
+| **Read Latest Email** | Opens the most recent email in a new browser tab. |
+| **Close Inbox** | Closes the inbox tab and returns to your app. |
+| **Close and Clear Inbox** | Clears and deletes the inbox. |
+| **Send Email** | Sends an email with a recipient, subject and body. |
+
+Once the email is open, use ordinary steps to act on it: click the confirmation link, or read the code and type it into your app.
+
+## Example: confirm a new account
+
+```text
+Use TestaviMail: Generate random email.
+Click "Sign up"
+Type {{{ retrieve_from_memory("test_account") }}} into the Email field
+Enter a password and submit the form
+Use TestaviMail: Open latest email from inbox.
+Click the "Confirm your email" link in the email
+Verify the account is confirmed and the dashboard is shown
+```
+
+In the editor, email steps show with a **TestaviMail** badge, and `{{{ retrieve_from_memory("test_account") }}}` shows as a variable chip. Insert it with **Insert current email inbox address** rather than typing it.
+
+## Example: password reset
+
+```text
+Use TestaviMail: Set email account: { username: 'reset-test' }
+Click "Forgot password?"
+Type {{{ retrieve_from_memory("test_account") }}} into the Email field and submit
+Use TestaviMail: Open latest email from inbox.
+Click the "Reset password" link in the email
+Enter a new password in both fields and submit
+Verify "Your password has been changed" is visible
+```
+
+<Tip>
+  Email step commands are exact. Insert them from the `@` menu rather than typing them by hand, and keep each one on its own line.
+</Tip>

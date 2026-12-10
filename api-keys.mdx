@@ -1,39 +1,23 @@
 ---
-title: "API Keys"
-description: "Create and manage API keys to use Testavi programmatically"
+title: "API Keys for CI"
+description: "The keys that let GitHub Actions and GitLab CI start Testavi runs"
 ---
 
-API keys let you use Testavi from scripts, CI, and the [MCP server](/mcp-server).
+Testavi has two ways for other tools to work with your tests:
 
-## Create a key
+- **AI tools** connect through the [MCP server](/mcp-server). They sign in with your Testavi account, so they need no API key.
+- **CI pipelines** in GitHub Actions and GitLab CI start [Playbooks](/playbooks) with an integration API key.
 
-Open **Settings → API keys & MCP** (`/settings/api-keys`) and click **Create key**.
-Give it a name (for example "Claude Code on my laptop") so you can recognise it later.
+## Find your CI key
+
+Open your profile menu, choose **Integrations**, and open **GitHub** or **GitLab** under **Developer Tools**. Once the integration is connected, its settings show the key as `TESTAVI_GITHUB_API_KEY` or `TESTAVI_GITLAB_API_KEY`. The key is masked; click **Show key** to reveal it, or **Copy API key** to copy it.
+
+The key belongs to your application, not to a person, so it keeps working when team members change.
+
+## Use the key
+
+The integration settings also generate the CI configuration for you, with the key already in place. For GitHub, copy the workflow from **YAML Files**. It calls Testavi when a pull request is opened and runs the Playbooks you enabled under **Enabled Playbooks**. See [GitHub, GitLab and Vercel](/github-and-ci).
 
 <Warning>
-  The key is shown **only once**, right after you create it. Copy it immediately —
-  you cannot retrieve it again. It starts with `tvk_`.
+  Treat the key like a password. The generated workflow contains the key itself; if others can read your repository, store the key as a secret in your CI system and reference the secret in the workflow instead.
 </Warning>
-
-A key **acts as you**: it can see and change your company's tests. You can **revoke**
-a key on the same page at any time; the list shows each key's name, display prefix,
-status (active or revoked), when it was created, and when it was last used.
-
-## Use a key
-
-Pass the key with either header on the REST API:
-
-<CodeGroup>
-```http Authorization header
-Authorization: Bearer tvk_your_key
-```
-
-```http X-API-Key header
-X-API-Key: tvk_your_key
-```
-</CodeGroup>
-
-The same key configures the [MCP server](/mcp-server), which is the easiest way to use
-Testavi from an AI assistant.
-
-{/* rev 2026-10-10 */}

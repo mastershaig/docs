@@ -1,0 +1,65 @@
+---
+title: "Native Mobile App Testing"
+description: "Test your native iOS and Android apps in plain English, the same way you test your website"
+---
+
+Testavi tests native iPhone and Android apps the same way it tests websites. You write steps in plain English, and the agent looks at the app's screen and taps, types and swipes like a person would.
+
+<Note>
+  Native iOS and Android app testing is part of the **Enterprise** plan. Testavi turns it on for your application. [Book a demo](https://calendly.com/shaig-k/testavi-intro-meeting) to get started.
+</Note>
+
+## Create a native test
+
+When native testing is on for your application:
+
+- In the **New Test** dialog, choose the **Native** test type and the **Platform**: Android or iOS.
+- In a collection, **New Test → Native Test** offers **Android App Test**, **iOS App Test**, and **Hybrid Native Test** (one test for both iOS and Android apps).
+
+Steps work like web steps:
+
+```text
+Tap "Sign in"
+Enter "hello@example.com" in the Email field
+Verify the home screen shows "Welcome back"
+```
+
+The agent can also swipe, scroll, long press, pinch, and dismiss the keyboard.
+
+## Upload your app builds
+
+Add your iOS and Android builds to an [environment](/environments-and-secrets) on its **Native App Builds** tab. When you run a test, choose the build to test. Runs show which build they used.
+
+To push builds automatically from your build pipeline, use the **Harbor** integration ("Push Mobile Builds Directly"), which uploads builds with the ORAS CLI. It appears under **Integrations → Developer Tools** when native testing is enabled.
+
+## Native steps
+
+Type `/` in a native test to add:
+
+- **Write a Native Command Step**: run a native command on the device.
+- **Native Actions**: open a deep link with **Javascript Deeplink** or **Native Deeplink**.
+- **Make an API Call**: the same [API call steps](/api-calls) as web tests.
+
+### Restart the app
+
+Restart the app cold, launch another app, or restart with launch arguments or settings for this test only:
+
+```text
+Restart the app
+Restart the app with launch arguments -AppleLanguages (de) -AppleLocale de_DE
+Restart the app with settings -isRegionsEnabled YES -language fr-FR
+```
+
+Launch arguments apply to that launch only. Settings last for the rest of the test. A hybrid test can branch in one step:
+
+```text
+On iOS, restart the app with settings -isRegionsEnabled YES -language fr-FR; on Android, restart the app with settings -debug_region FR -language fr-FR
+```
+
+## Saved device state
+
+Like saved login state for websites, a native test can **Save this device state** and other tests can **Use a saved device state** to skip sign-in. See [Saved login state](/login-state).
+
+## Results
+
+Native runs have the same run page as web runs, with the video, steps and screenshots. In the Run Log, filter by **Platform** to see iOS or Android runs.

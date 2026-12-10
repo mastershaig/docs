@@ -1,0 +1,60 @@
+---
+title: "The Assistant"
+description: "Ask Testavi to write, run, fix, organize and explain your tests in a chat"
+---
+
+The **Assistant** is a chat with Testavi that can do almost anything you can do in the app. Ask it to write a new test, fix a failing one, explain a run, or summarize how your tests are doing. Open **Assistant** in the sidebar.
+
+## What you can ask
+
+An empty chat suggests common starting points:
+
+<CardGroup cols={2}>
+  <Card title="Generate tests from..." icon="wand-magic-sparkles">
+    A spreadsheet, documents, a PDF, pasted text such as a PRD or a Markdown file, a pull request or commit, a Jira ticket, or your own description of the flow.
+  </Card>
+  <Card title="Triage & heal failing tests" icon="stethoscope">
+    Look into failures, tell a product bug from a test problem, and offer fixes.
+  </Card>
+  <Card title="Give me a summary of my recent runs" icon="list-check">
+    What ran, what passed, and what needs attention.
+  </Card>
+  <Card title="Organize my tests" icon="folder-tree">
+    Group tests into collections and folders, set up Data Sets, and tidy names.
+  </Card>
+  <Card title="Show me my coverage" icon="chart-pie">
+    What your tests cover and where the gaps are.
+  </Card>
+  <Card title="Track my test health" icon="heart-pulse">
+    See which tests are passing, failing or raising warnings.
+  </Card>
+</CardGroup>
+
+You can also just type what you need, for example:
+
+- "Write a test that adds a t-shirt to the cart and checks the cart badge shows 1."
+- "Why did last night's checkout tests fail?"
+- "Run the Checkout collection on staging."
+- "Turn this Loom video into a test: https://www.loom.com/share/..."
+
+## How it works
+
+The Assistant uses the same tools as the [MCP server](/mcp-server): it can read and create tests, collections, folders, Data Sets and Playbooks, update environment values, run tests, and read run evidence such as steps, screenshots, console and network logs. It asks before it creates or changes things, and shows you the plan first.
+
+It can also search the web, browse a page, read files you upload, draw charts, and export results to PDF or Excel.
+
+While tests run, the Assistant watches them and tells you when they finish.
+
+## Skills
+
+Skills are saved, reusable instructions for tasks you do often. Click **Use a saved skill** in the message box to open **Saved Skills** and pick one. Testavi includes skills such as creating tests from a ticket, a spreadsheet or a Loom video, debugging a failed test, setting up scenarios in bulk, reviewing a Playbook, and a coverage report.
+
+You can create your own skills too. Skills are shared with your team: saving a skill updates it for everyone.
+
+## Your first chat
+
+When you start a free trial, your first chat is the Assistant testing your site: it writes and runs your first tests, then suggests what to do next. See [Free trial and plans](/plans-and-trial).
+
+## Usage
+
+Assistant use is included in every plan, measured as a monthly amount of AI usage: $3 on the free trial, $10 on Starter, $30 on Growth, and $80 on Enterprise. If you reach the limit, the Assistant pauses until the next reset. See [Plans](/plans-and-trial).
